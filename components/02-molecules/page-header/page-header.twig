@@ -1,0 +1,29 @@
+{% set base_class = page_header.base_class|default('c-page-header') %}
+{% if page_header %}
+  <div class="{{ bem(base_class, page_header.element, page_header.modifiers, page_header.extra) }} l-wrap">
+    <div class="{{ bem(base_class, 'container') }} l-container--md u-spacing">
+      <div class="{{ bem(base_class, 'header') }} u-spacing--sm">
+        {% include "@kicker" with {
+          "kicker": {
+            "text": page_header.kicker,
+            "extra": bem(base_class, 'kicker')
+          }
+        } %}
+        {% include "@heading" with {
+          "heading": {
+            "level": "1",
+            "size": "xl",
+            "text": page_header.heading,
+            "extra": bem(base_class, 'heading')
+          }
+        } %}
+      </div>
+      {% include "@dek" with {
+        "dek": {
+          "text": page_header.dek,
+          "extra": bem(base_class, 'dek')
+        }
+      } %}
+    </div>
+  </d>
+{% endif %}

@@ -1,0 +1,10 @@
+{
+  "title": "Icons",
+  "default": "Logo Mark",
+  "context": {
+    "icon": {
+      "name": "logo",
+      "modifiers": "xxl"
+    }
+  }
+}

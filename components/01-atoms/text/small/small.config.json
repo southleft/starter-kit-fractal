@@ -1,0 +1,9 @@
+{
+  "title": "Small",
+  "default": "small",
+  "context": {
+    "small": {
+      "text": "This is small paragraph on desktop. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Donec ullamcorper nulla non metus auctor fringilla. Donec sed odio dui. Vestibulum id ligula porta felis euismod semper. Nulla vitae elit libero, a pharetra augue."
+    }
+  }
+}

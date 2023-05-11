@@ -1,0 +1,12 @@
+{% set base_class = heading.base_class|default('o-heading') %}
+{% if heading.level and heading.text %}
+  <h{{ heading.level }} class="{{ heading.type and heading.size ? heading_base_class ~ ' ' : '' }}{{ bem(base_class, heading.type, heading.size, heading.extra) }}"{{ attributes(heading.attributes) }}>
+    {% if heading.link %}
+      <a class="{{ bem(base_class, 'link') }}" href="{{ heading.link.url }}" {{ attributes(heading.link.attributes) }}>
+        {{ heading.text }}
+      </a>
+    {% else %}
+      {{ heading.text }}
+    {% endif %}
+  </h{{ heading.level }}>
+{% endif %}

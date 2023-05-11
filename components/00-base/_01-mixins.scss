@@ -1,0 +1,332 @@
+/* ------------------------------------ *\
+    $MIXINS
+\* ------------------------------------ */
+
+/*
+ * Heading Link
+ */
+
+@mixin o-heading-link($color-link: currentcolor, $color-link-hover: var(--color-primary)) {
+  a {
+    color: $color-link;
+
+    &:hover,
+    &:focus {
+      color: $color-link-hover;
+    }
+  }
+}
+
+/*
+ * Headings
+ */
+
+@mixin o-heading--xxl {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h1);
+  font-weight: bold;
+  font-style: normal;
+  line-height: 1;
+
+  @include o-heading-link;
+}
+
+@mixin o-heading--xl {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h2);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.175;
+
+  @include o-heading-link;
+}
+
+@mixin o-heading--lg {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h3);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.375;
+
+  @include o-heading-link;
+}
+
+@mixin o-heading--md {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h4);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.175;
+
+  @include o-heading-link;
+}
+
+@mixin o-heading--sm {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h5);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.16;
+
+  @include o-heading-link;
+}
+
+@mixin o-heading--xs {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h6);
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1.2;
+
+  @include o-heading-link;
+}
+
+/**
+ * Text
+ */
+
+@mixin body-copy {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+@mixin u-font--xs {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+
+@mixin u-font--sm {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  line-height: 1.3;
+}
+
+@mixin u-font--md {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+/**
+ * Blockquote
+ */
+
+@mixin o-blockquote {
+  padding-left: var(--space);
+  border-left: var(--border);
+
+  p {
+    @include o-heading--sm;
+  }
+
+  cite {
+    display: block;
+    margin-top: var(--space);
+    @include u-font--sm;
+  }
+}
+
+/**
+ * Buttons
+ */
+
+@mixin o-button(
+  $background-color: var(--color-primary),
+  $color: var(--color-white),
+  $border-color: var(--color-primary),
+  $background-color-hover: var(--color-secondary),
+  $color-hover: var(--color-white),
+  $border-color-hover: var(--color-secondary)
+) {
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+  background-color: $background-color;
+  color: $color;
+  padding: var(--space) var(--space-md);
+  transition: var(--transition-all);
+  border-radius: var(--border-radius);
+  border: 1px solid $border-color;
+  font-family: var(--font-size-sm);
+  line-height: 1;
+
+  &:focus,
+  &:hover {
+    color: $color-hover;
+    background-color: $background-color-hover;
+    border-color: $border-color-hover;
+  }
+
+  &:disabled,
+  &[disabled] {
+    color: var(--color-gray);
+    background-color: var(--color-gray-light);
+    border-color: var(--color-gray-light);
+    pointer-events: none;
+
+    + .o-icon svg path {
+      fill: var(--color-gray);
+    }
+  }
+
+  span + span {
+    margin-left: var(--space-sm);
+  }
+
+  svg path {
+    fill: currentcolor;
+  }
+}
+
+@mixin o-button--secondary {
+  @include o-button(
+    var(--color-secondary),
+    var(--color-white),
+    var(--color-secondary),
+    var(--color-primary),
+    var(--color-white),
+    var(--color-primary)
+  );
+}
+
+/**
+ * Links
+ */
+
+@mixin o-link($color: var(--color-primary), $color-hover: var(--color-secondary)) {
+  cursor: pointer;
+  align-items: center;
+  text-decoration: none;
+  transition: var(--transition-all);
+  color: $color;
+  font-family: var(--font-size-body);
+  line-height: 1.4;
+
+  &:hover,
+  &:focus {
+    color: $color-hover;
+  }
+
+  span + span {
+    margin-left: var(--space-sm);
+  }
+
+  svg path {
+    fill: currentcolor;
+  }
+}
+
+/**
+ * Form fields
+ */
+
+@mixin o-input {
+  @include u-font--sm;
+  width: 100%;
+  appearance: none;
+  padding: var(--space);
+  box-shadow: none;
+  outline: 0;
+  border: var(--border);
+  border-radius: var(--border-radius);
+  background-color: transparent;
+
+  &::placeholder {
+    color: var(--color-gray);
+  }
+
+  &:focus {
+    border-color: var(--color-primary);
+  }
+
+  .is-disabled & {
+    border-color: var(--form-disabled-border);
+    color: var(--form-disabled-text);
+    pointer-events: none;
+
+    &::placeholder {
+      color: var(--form-disabled-text);
+    }
+  }
+
+  .is-error & {
+    border-color: var(--color-error);
+  }
+}
+
+@mixin o-label {
+  @include u-font--sm;
+  font-weight: bold;
+  display: block;
+}
+
+/**
+ * String interpolation function for SASS variables in SVG Image URI's
+ */
+
+@function url-friendly-color($color) {
+  @return "%23" + str-slice("#{$color}", 2, -1);
+}
+
+/*
+ * Align center.
+*/
+
+@mixin u-align--center {
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+/**
+ * 1) The size function multiplies a provided value ($value)
+ * by the base sizing unit ($size-base-unit)
+ * 2) $value should be limited to integers (e.g. 3) or half integers (e.g. 1.5)
+ */
+@function size($value) {
+  @return calc(var(--space) * $value);
+}
+
+/**
+ * Responsive videos/iframes
+ */
+@mixin video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/*
+ * Overlay.
+ */
+@mixin u-overlay {
+  &::after {
+    content: "";
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--color-overlay);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s var(--transition-effect);
+    pointer-events: none;
+  }
+}

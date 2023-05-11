@@ -1,0 +1,70 @@
+/* ------------------------------------ *\
+    $RICH TEXT
+\* ------------------------------------ */
+
+.o-rich-text {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: auto;
+
+  & > * + * {
+    margin-top: var(--space);
+
+    @include media(">medium") {
+      margin-top: var(--space-md);
+    }
+  }
+
+  > *:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  section + section {
+    position: relative;
+    margin-top: var(--space-super);
+  }
+
+  > h1,
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6 {
+    padding-top: var(--space);
+    margin-bottom: var(--space-lg);
+  }
+
+  > p a,
+  > a {
+    @include o-link;
+  }
+
+  > hr {
+    margin: var(--space-lg) auto;
+  }
+
+  > ul,
+  > ul li ul,
+  > ol,
+  > ol li ul {
+    margin-left: var(--space);
+    @include body-copy;
+  }
+
+  figure {
+    margin-bottom: var(--space-lg);
+
+    img {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+  }
+
+  .o-heading + .o-heading {
+    margin-top: -var(--space-lg);
+    margin-bottom: var(--space-xl);
+    padding-top: var(--space-xs);
+  }
+}

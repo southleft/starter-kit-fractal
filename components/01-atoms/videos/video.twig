@@ -1,0 +1,9 @@
+{% set base_class = video.base_class|default('o-video') %}
+{% if video.src %}
+  <video class="{{ bem(base_class, video.element, video.modifiers, video.extra) }}" controls>
+    <source src="{{ video.src }}" type="video/mp4">
+  </video>
+  {% if video.caption %}
+    <figcaption class="{{ bem(base_class, 'caption') }} u-space--top">{{ video.caption }}</figcaption>
+  {% endif %}
+{% endif %}

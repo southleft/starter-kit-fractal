@@ -1,0 +1,9 @@
+{
+  "status": "ready",
+  "title": "Homepage",
+  "context": {
+    "layout": {
+      "modifiers": "homepage"
+    }
+  }
+}

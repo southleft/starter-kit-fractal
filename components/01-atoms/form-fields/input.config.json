@@ -1,0 +1,73 @@
+{
+  "title": "Input",
+  "default": "default",
+  "context": {
+    "input": {
+      "name": "input-name",
+      "label": "Label",
+      "type": "text",
+      "field_note": "This is a field note.",
+      "attributes": {
+        "placeholder": "First & Last Name"
+      }
+    }
+  },
+  "variants": [
+    {
+      "name": "disabled",
+      "context": {
+        "input": {
+          "attributes": {
+            "disabled": true
+          }
+        }
+      }
+    },
+    {
+      "name": "error",
+      "context": {
+        "input": {
+          "error": true,
+          "error_message": "This is an error message.",
+          "field_note": false
+        }
+      }
+    },
+    {
+      "name": "required",
+      "context": {
+        "input": {
+          "attributes": {
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "phone",
+      "context": {
+        "input": {
+          "name": "phone",
+          "label": "Phone",
+          "type": "tel",
+          "attributes": {
+            "placeholder": "(xxx) xxx-xxxx"
+          }
+        }
+      }
+    },
+    {
+      "name": "email",
+      "context": {
+        "input": {
+          "name": "email",
+          "label": "Email",
+          "type": "email",
+          "attributes": {
+            "placeholder": "Enter email address"
+          }
+        }
+      }
+    }
+  ]
+}

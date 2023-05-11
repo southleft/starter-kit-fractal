@@ -1,0 +1,11 @@
+{% set base_class = picture.base_class|default('o-picture') %}
+{% if image.src %}
+  <picture class="{{ bem(base_class, picture.element, picture.modifiers, picture.extra) }}">
+    {% if image.sources %}
+      {% for attributes in image.sources %}
+        <source {{ attributes(attributes) }}>
+      {% endfor %}
+    {% endif %}
+    {% include "@image" with image %}
+  </picture>
+{% endif %}

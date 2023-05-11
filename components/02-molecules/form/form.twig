@@ -1,0 +1,8 @@
+{% set base_class = form.base_class|default('o-form') %}
+{% if form.fields %}
+  <form class="{{ bem(base_class, form.element, form.modifiers, form.extra) }}"{{ attributes(form.attributes) }}>
+    {% for field in form.fields %}
+      {% include "@" ~ field.type with field.value %}
+    {% endfor %}
+  </form>
+{% endif %}

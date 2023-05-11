@@ -1,0 +1,78 @@
+/* ------------------------------------*\
+    $MODALS
+\*------------------------------------ */
+
+.c-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+
+  @include u-overlay;
+
+  &__container {
+    position: fixed;
+    top: calc(50% + #{var(--space-lg)});
+    left: calc(50% - #{var(--space)});
+    transform: translate(-50%, calc(-50% - #{var(--space)} ));
+    width: calc(100% - #{var(--space-lg)});
+    height: auto;
+    max-width: var(--max-width-md);
+    max-height: calc(100vh - var(--space-lg));
+    margin: var(--space);
+    background: var(--color-white);
+    opacity: 0;
+    visibility: hidden;
+    transition: top 0.5s var(--transition-effect);
+    padding: var(--space-xl);
+    border-radius: var(--border-radius);
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  &__content {
+    overflow: scroll;
+    padding: var(--space);
+    height: auto;
+    max-height: 100vh;
+  }
+
+  &__close {
+    position: fixed;
+    top: 0;
+    right: 0;
+    margin-top: 0;
+    margin-right: 0;
+    cursor: pointer;
+    padding: var(--space-lg);
+    border-radius: 0;
+    background-color: transparent;
+    border: 0;
+    z-index: 2;
+    color: var(--color-black);
+
+    &:hover,
+    &:focus {
+      background-color: transparent;
+      color: var(--color-primary);
+    }
+  }
+}
+
+body.c-modal-is-active {
+  overflow: hidden;
+
+  #c-modal {
+    &::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .c-modal__container {
+      opacity: 1;
+      visibility: visible;
+      top: 50%;
+      overflow: auto;
+    }
+  }
+}

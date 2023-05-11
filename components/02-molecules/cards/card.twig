@@ -1,0 +1,40 @@
+{% set base_class = card.base_class|default('c-card') %}
+{% if card.link %}
+  <div class="{{ bem(base_class, card.element, card.modifiers, card.extra) }}" {{ attributes(card.attributes) }}>
+    <div class="{{ bem(base_class, 'media') }}">
+      {% include "@responsive-image" with {
+        "image": {
+          "src": card.image.src,
+          "alt": card.image.alt,
+          "extra": bem(base_class, 'image')
+        }
+      } %}
+    </div>
+    <div class="{{ bem(base_class, 'content') }} u-spacing--lg u-padding">
+      <div class="{{ bem(base_class, 'title') }} u-spacing--sm">
+        {% include "@heading" with {
+          "heading": {
+            "level": "3",
+            "size": "md",
+            "text": card.heading,
+            "extra": bem(base_class, 'heading')
+          }
+        } %}
+        {% include "@dek" with {
+          "dek": {
+            "text": card.dek,
+            "extra": bem(base_class, 'dek')
+          }
+        } %}
+      </div>
+      <div class="{{ bem(base_class, 'footer') }}">
+        {% include "@small" with {
+          "small": {
+            "text": card.date|date('M j, Y'),
+            "extra": bem(base_class, 'date')
+          }
+        } %}
+      </div>
+    </div>
+  </div>
+{% endif %}

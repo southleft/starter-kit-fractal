@@ -1,0 +1,15 @@
+{
+  "title": "Card",
+  "context": {
+    "card": {
+      "heading": "Visiting Faculty Program",
+      "dek": "Participate in international teaching exchanges at top universities in the United States.",
+      "date": "09/14/2021",
+      "image": {
+        "src": "https://picsum.photos/600/450",
+        "alt": "Alt text"
+      },
+      "link": "/"
+    }
+  }
+}

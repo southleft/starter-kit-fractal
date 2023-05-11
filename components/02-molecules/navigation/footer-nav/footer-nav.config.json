@@ -1,0 +1,24 @@
+{
+  "context": {
+    "footer_nav": {
+      "items": [
+        {
+          "text": "Link 1",
+          "url": "/home.html"
+        },
+        {
+          "text": "Link 2",
+          "url": "/"
+        },
+        {
+          "text": "Link 3",
+          "url": "/"
+        },
+        {
+          "text": "Link 4",
+          "url": "/"
+        }
+      ]
+    }
+  }
+}

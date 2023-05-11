@@ -1,0 +1,11 @@
+{% set base_class = rich_text.base_class|default('o-rich-text') %}
+{% if rich_text.text or rich_text.includes %}
+  <div class="{{ bem(base_class, rich_text.element, rich_text.modifiers, rich_text.extra) }} u-spacing" {{ attributes(rich_text.attributes) }}>
+    {{ rich_text.text }}
+    {% if rich_text.includes %}
+      {% for item in rich_text.includes %}
+        {% render "@" ~ item.name with item.context %}
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endif %}

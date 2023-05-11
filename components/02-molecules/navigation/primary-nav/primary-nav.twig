@@ -1,0 +1,49 @@
+{% set base_class = primary_nav.base_class|default('c-primary-nav') %}
+{% if primary_nav.items %}
+  <nav role="navigation" class="{{ bem(base_class, primary_nav.element, primary_nav.modifiers, primary_nav.extra) }}">
+    <div class="{{ bem(base_class, 'toggle') }} js-toggle" data-toggled="body" data-prefix="primary-nav" aria-label="Menu" role="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="{{ bem(base_class, 'parent-list') }}">
+      {% for item in primary_nav.items %}
+        <li class="{{ bem(base_class, 'parent-list-item') }}">
+          {% if item.children %}<div class="{{ bem(base_class, 'link-wrap') }} js-toggle-parent">{% endif %}
+          {% include "@link" with {
+            "link": {
+              "text": item.text,
+              "url": item.url,
+              "target": item.target,
+              "extra": bem(base_class, 'link')
+            }
+          } %}
+          {% if item.children %}
+            {% include "@icon" with {
+              "icon": {
+                "name": "chevron-down",
+                "modifiers": "sm",
+                "extra": bem(base_class, 'icon')
+              }
+            } %}
+          </div>
+            <ul class="{{ bem(base_class, 'child-list') }}">
+              {% for item in item.children %}
+                <li class="{{ bem(base_class, 'child-list-item') }}">
+                  {% include "@link" with {
+                    "link": {
+                      "text": item.text,
+                      "url": item.url,
+                      "target": item.target,
+                      "extra": bem(base_class, 'link')
+                    }
+                  } %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

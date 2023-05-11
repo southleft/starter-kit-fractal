@@ -1,0 +1,8 @@
+{
+  "title": "Rich Text",
+  "context": {
+    "rich_text": {
+      "text": "<p>This is the base paragraph style on desktop. Optimal number of characters per line is ~75. Lorem ipsum dolor sit amet, consectetur adipiscing elit. <a class='o-link' href='#'>This is a text link</a>.</p><p>This is a paragraph below nullam quis risus eget urna mollis ornare vel eu leo. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>"
+    }
+  }
+}

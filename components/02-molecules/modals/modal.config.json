@@ -1,0 +1,10 @@
+{
+  "title": "Modal",
+  "context": {
+    "modal": {
+      "id": "c-modal",
+      "content": "This is the content.",
+      "include": "rich-text"
+    }
+  }
+}

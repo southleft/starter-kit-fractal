@@ -1,0 +1,8 @@
+node_modules
+export/*
+!export/.gitkeep
+.vscode
+public/css/main.css
+public/css/main.css.map
+public/js/main.js
+public/js/main-min.js

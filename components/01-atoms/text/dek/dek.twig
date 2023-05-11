@@ -1,0 +1,6 @@
+{% if dek.text %}
+  {% set base_class = dek.base_class|default('o-dek') %}
+  <div class="{{ bem(base_class, dek.element, dek.modifiers, dek.extra) }}" {{ attributes(dek.attributes) }}>
+    {{ dek.text }}
+  </div>
+{% endif %}

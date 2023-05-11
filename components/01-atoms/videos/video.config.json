@@ -1,0 +1,8 @@
+{
+  "title": "Video",
+  "context": {
+    "video": {
+      "src": "/images/video-01.mp4"
+    }
+  }
+}

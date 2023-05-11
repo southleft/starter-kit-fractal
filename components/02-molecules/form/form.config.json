@@ -1,0 +1,48 @@
+{
+  "title": "Forms",
+  "context": {
+    "form": {
+      "extra": "u-spacing",
+      "attributes": {
+        "action": "/"
+      },
+      "fields": [
+        {
+          "type": "input",
+          "value": {
+            "input": {
+              "type": "text",
+              "name": "name",
+              "label": "Name",
+              "attributes": {
+                "placeholder": "First & Last Name"
+              }
+            }
+          }
+        },
+        {
+          "type": "input",
+          "value": {
+            "input": {
+              "type": "email",
+              "name": "email",
+              "label": "Email",
+              "attributes": {
+                "placeholder": "Email address"
+              }
+            }
+          }
+        },
+        {
+          "type": "button",
+          "value": {
+            "button": {
+              "url": "/",
+              "text": "Submit"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

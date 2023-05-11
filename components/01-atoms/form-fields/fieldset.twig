@@ -1,0 +1,11 @@
+{% set base_class = fieldset.base_class|default('o-fieldset') %}
+{% if fieldset.items or fieldset.legend %}
+  <fieldset class="{{ bem(base_class, fieldset.element, fieldset.modifiers, fieldset.extra) }} o-form__item" {{ attributes(fieldset.attributes) }}>
+    {% if fieldset.legend %}
+      <legend>{{ fieldset.legend }}</legend>
+    {% endif %}
+    {% for item in fieldset.items %}
+      {% include "@" ~ item.type with item.value %}
+    {% endfor %}
+  </fieldset>
+{% endif %}

@@ -1,0 +1,14 @@
+/* ------------------------------------ *\
+    $BASE
+\* ------------------------------------ */
+
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+p {
+  @include body-copy;
+}

@@ -1,0 +1,42 @@
+/* ------------------------------------ *\
+    $HEADINGS
+\* ------------------------------------ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+.o-heading--xxl,
+h1 {
+  @include o-heading--xxl;
+}
+
+.o-heading--xl,
+h2 {
+  @include o-heading--xl;
+}
+
+h3,
+.o-heading--lg {
+  @include o-heading--lg;
+}
+
+h4,
+.o-heading--md {
+  @include o-heading--md;
+}
+
+h5,
+.o-heading--sm {
+  @include o-heading--sm;
+}
+
+.o-heading--xs,
+h6 {
+  @include o-heading--xs;
+}

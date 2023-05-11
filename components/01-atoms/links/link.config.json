@@ -1,0 +1,11 @@
+{
+  "title": "Links",
+  "default": "default",
+  "context": {
+    "link": {
+      "text": "Label",
+      "url": "https://google.com",
+      "target": "_blank"
+    }
+  }
+}

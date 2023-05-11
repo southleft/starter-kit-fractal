@@ -1,0 +1,23 @@
+{
+  "status": "ready",
+  "title": "Accordion",
+  "context": {
+    "accordion": {
+      "items": [
+        {
+          "heading": "Praesent commodo cursus magna",
+          "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Eu sem integer vitae justo eget magna fermentum iaculis. Mi bibendum neque egestas congue quisque egestas diam in arcu. Fringilla est ullamcorper eget nulla facilisi etiam. In ornare quam viverra orci sagittis eu volutpat odio. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Eu sem integer vitae justo eget magna fermentum iaculis. Mi bibendum neque egestas congue quisque egestas diam in arcu. Fringilla est ullamcorper eget nulla facilisi etiam. In ornare quam viverra orci sagittis eu volutpat odio. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>"
+        },
+        {
+          "heading": "Praesent commodo cursus magna",
+          "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Eu sem integer vitae justo eget magna fermentum iaculis. Mi bibendum neque egestas congue quisque egestas diam in arcu. Fringilla est ullamcorper eget nulla facilisi etiam. In ornare quam viverra orci sagittis eu volutpat odio. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Eu sem integer vitae justo eget magna fermentum iaculis. Mi bibendum neque egestas congue quisque egestas diam in arcu. Fringilla est ullamcorper eget nulla facilisi etiam. In ornare quam viverra orci sagittis eu volutpat odio. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>",
+          "extra": "this-is-active"
+        },
+        {
+          "heading": "Praesent commodo cursus magna",
+          "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Eu sem integer vitae justo eget magna fermentum iaculis. Mi bibendum neque egestas congue quisque egestas diam in arcu. Fringilla est ullamcorper eget nulla facilisi etiam. In ornare quam viverra orci sagittis eu volutpat odio. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Eu sem integer vitae justo eget magna fermentum iaculis. Mi bibendum neque egestas congue quisque egestas diam in arcu. Fringilla est ullamcorper eget nulla facilisi etiam. In ornare quam viverra orci sagittis eu volutpat odio. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>"
+        }
+      ]
+    }
+  }
+}

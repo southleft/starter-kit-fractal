@@ -1,0 +1,10 @@
+{
+  "title": "Checkbox",
+  "context": {
+    "checkbox": {
+      "name": "checkbox-name",
+      "label": "Checkbox label",
+      "value": "checkbox-value"
+    }
+  }
+}

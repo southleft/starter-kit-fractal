@@ -1,0 +1,21 @@
+{
+  "title": "Buttons",
+  "default": "primary",
+  "context": {
+    "button": {
+      "text": "Primary",
+      "url": "#"
+    }
+  },
+  "variants": [
+    {
+      "name": "secondary",
+      "context": {
+        "button": {
+          "text": "Secondary",
+          "modifiers": "secondary"
+        }
+      }
+    }
+  ]
+}

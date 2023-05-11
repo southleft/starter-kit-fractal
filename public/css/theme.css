@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.Header-title {
+  background-image: url('../images/logo.svg');
+  background-repeat: no-repeat;
+  text-indent: -9999px;
+  width: 100%;
+  background-size: auto 80%;
+  background-position: left 10px center;
+}

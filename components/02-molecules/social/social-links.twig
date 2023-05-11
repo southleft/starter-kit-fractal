@@ -1,0 +1,20 @@
+{% set base_class = social_links.base_class|default('c-social-links') %}
+{% if social_links.items %}
+  <div class="{{ bem(base_class, social_links.element, social_links.modifiers, social_links.extra) }} u-spacing--left">
+    {% for item in social_links.items %}
+      {% include "@link" with {
+        "link": {
+          "url": item.url,
+          "target": "_blank",
+          "icon_before": {
+            "icon": {
+              "name": item.name|lower,
+              "modifiers": "sm"
+            }
+          },
+          "extra": bem(base_class, 'item')
+        }
+      } %}
+    {% endfor %}
+  </div>
+{% endif %}

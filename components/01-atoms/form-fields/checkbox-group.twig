@@ -1,0 +1,24 @@
+{% set base_class = checkbox_group.base_class|default('o-checkbox-group') %}
+{% if checkbox_group.items %}
+  <div class="{{ bem(base_class, checkbox_group.element, checkbox_group.modifiers, checkbox_group.extra) }} o-form__item">
+    {% if checkbox_group.label %}
+      <label{{ checkbox_group.label_hidden ? ' class="is-vishidden"' }}>
+        {{ checkbox_group.label }}
+        {% if checkbox_group.attributes.required %}
+          <span class="o-asterisk">*</span>
+        {% endif %}
+      </label>
+    {% endif %}
+    <div class="{{ bem(base_class, 'items') }} u-spacing--sm">
+      {% for checkbox in checkbox_group.items %}
+        {% include "@checkbox" with checkbox %}
+      {% endfor %}
+    </div>
+    {% if checkbox_group.field_note %}
+      <div class="o-field-note">{{ checkbox_group.field_note }}</div>
+    {% endif %}
+    {% if checkbox_group.error %}
+      <div class="o-error">{{ checkbox_group.error_message }}</div>
+    {% endif %}
+  </div>
+{% endif %}
