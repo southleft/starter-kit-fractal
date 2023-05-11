@@ -179,6 +179,12 @@
     margin-left: var(--space-sm);
   }
 
+  svg {
+    width: var(--icon-sm);
+    min-width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+
   svg path {
     fill: currentcolor;
   }

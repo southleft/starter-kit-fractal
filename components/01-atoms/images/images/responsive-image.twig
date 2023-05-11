@@ -5,8 +5,8 @@
  # - output_image_tag: Whether or not to output an <img> tag instead of a <picture> tag.
  #}
 
-{% if image.output_tag %}
-  {% include "@image" %}
-{% else %}
+{% if image.sources %}
   {% include "@picture" %}
+{% else %}
+  {% include "@image" %}
 {% endif %}

@@ -1,10 +1,52 @@
 {
   "title": "Icons",
-  "default": "Logo Mark",
+  "default": "xs",
   "context": {
     "icon": {
-      "name": "logo",
-      "modifiers": "xxl"
+      "name": "arrow-right",
+      "modifiers": "xs"
     }
-  }
+  },
+  "variants": [
+    {
+      "name": "sm",
+      "context": {
+        "icon": {
+          "modifiers": "sm"
+        }
+      }
+    },
+    {
+      "name": "md",
+      "context": {
+        "icon": {
+          "modifiers": "md"
+        }
+      }
+    },
+    {
+      "name": "lg",
+      "context": {
+        "icon": {
+          "modifiers": "lg"
+        }
+      }
+    },
+    {
+      "name": "xl",
+      "context": {
+        "icon": {
+          "modifiers": "xl"
+        }
+      }
+    },
+    {
+      "name": "xxl",
+      "context": {
+        "icon": {
+          "modifiers": "xxl"
+        }
+      }
+    }
+  ]
 }

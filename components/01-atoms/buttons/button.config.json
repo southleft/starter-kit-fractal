@@ -4,7 +4,10 @@
   "context": {
     "button": {
       "text": "Primary",
-      "url": "#"
+      "url": "#",
+      "icon": {
+        "name": "arrow-right"
+      }
     }
   },
   "variants": [

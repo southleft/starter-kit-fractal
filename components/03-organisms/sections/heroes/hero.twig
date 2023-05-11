@@ -1,0 +1,77 @@
+{% set base_class = hero.base_class|default('c-hero') %}
+{% if hero.heading or hero.image %}
+  {% if 'full-width' in hero.modifiers %}
+    {% set hero_background_class = " u-background-image o-background-image--" ~ hero.image.id %}
+    <style>
+      .o-background-image--{{ hero.image.id }} {
+        background-image: url("{{ hero.image.src ~ '/480/630' }}");
+      }
+      @media(min-width: 480px) {
+        .o-background-image--{{ hero.image.id }} {
+          background-image: url("{{ hero.image.src ~ '/768/432' }}");
+        }
+      }
+      @media(min-width: 768px) {
+        .o-background-image--{{ hero.image.id }} {
+          background-image: url("{{ hero.image.src ~ '/1024/576' }}");
+        }
+      }
+      @media(min-width: 1024px) {
+        .o-background-image--{{ hero.image.id }} {
+          background-image: url("{{ hero.image.src ~ '/1260/709' }}");
+        }
+      }
+      @media(min-width: 1260px) {
+        .o-background-image--{{ hero.image.id }} {
+          background-image: url("{{ hero.image.src ~ '/1440/810' }}");
+        }
+      }
+    </style>
+  {% endif %}
+  <section class="{{ bem(base_class, hero.element, hero.modifiers, hero.extra) }}{{ hero_background_class }} l-wrap l-container--full">
+    <div class="{{ bem(base_class, 'container') }} l-container">
+      <div class="{{ bem(base_class, 'content') }} l-container--md u-spacing">
+        <div class="{{ bem(base_class, 'heading') }} u-spacing--sm">
+          {% include "@kicker" with {
+            "kicker": {
+              "text": hero.kicker,
+              "extra": {{ bem(base_class, 'kicker') }}
+            }
+          } %}
+          {% include "@heading" with {
+            "heading": {
+              "level": "1",
+              "size": "xxl",
+              "text": hero.heading,
+              "extra": {{ bem(base_class, 'title') }}
+            }
+          } %}
+        </div>
+        {% include "@dek" with {
+          "dek": {
+            "text": hero.dek,
+            "extra": {{ bem(base_class, 'dek') }}
+          }
+        } %}
+        {% include "@button" with {
+          "button": {
+            "url": hero.button.url,
+            "text": hero.button.text,
+            "target": hero.button.target,
+            "extra": {{ bem(base_class, 'button') }}
+          }
+        } %}
+      </div>
+      {% if 'full-width' not in hero.modifiers %}
+        {% include "@responsive-image" with {
+          "image": {
+            "sources": hero.image.sources,
+            "src": hero.image.src,
+            "alt": hero.image.alt,
+            "extra": {{ bem(base_class, 'image') }}
+          }
+        } %}
+      {% endif %}
+    </div>
+  </section>
+{% endif %}

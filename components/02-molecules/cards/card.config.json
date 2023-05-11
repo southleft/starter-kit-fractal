@@ -2,14 +2,19 @@
   "title": "Card",
   "context": {
     "card": {
-      "heading": "Visiting Faculty Program",
-      "dek": "Participate in international teaching exchanges at top universities in the United States.",
+      "kicker": "Kicker",
+      "heading": "This is the title of the card",
+      "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
       "date": "09/14/2021",
       "image": {
-        "src": "https://picsum.photos/600/450",
+        "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+        "src": "https://picsum.photos/480/360",
         "alt": "Alt text"
       },
-      "link": "/"
+      "link": {
+        "url": "https://google.com",
+        "target": "_blank"
+      }
     }
   }
 }

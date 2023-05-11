@@ -4,7 +4,7 @@
     {% if figure.link.url %}
       <a class="{{ bem(base_class, 'link') }}" href="{{ figure.link.url }}" {{ attributes(figure.link.attributes) }}>
     {% endif %}
-      {% include "@image" with figure %}
+      {% include "@responsive-image" with figure %}
     {% if figure.link.url %}
       </a>
     {% endif %}
