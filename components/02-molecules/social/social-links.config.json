@@ -1,4 +1,5 @@
 {
+  "status": "wip",
   "title": "Social Links",
   "context": {
     "social_links": {
@@ -10,8 +11,9 @@
         {
           "url": "https://facebook.com",
           "name": "facebook"
-        },{
-          "url": "https://linked-in.com",
+        },
+        {
+          "url": "https://linkedin.com",
           "name": "linkedin"
         }
       ]

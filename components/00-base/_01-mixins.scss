@@ -27,6 +27,7 @@
   font-weight: bold;
   font-style: normal;
   line-height: 1;
+  color: var(--color-black);
 
   @include o-heading-link;
 }
@@ -37,6 +38,7 @@
   font-weight: 500;
   font-style: normal;
   line-height: 1.175;
+  color: var(--color-black);
 
   @include o-heading-link;
 }
@@ -46,7 +48,8 @@
   font-size: var(--font-size-h3);
   font-weight: 500;
   font-style: normal;
-  line-height: 1.375;
+  line-height: 1.2;
+  color: var(--color-black);
 
   @include o-heading-link;
 }
@@ -57,6 +60,7 @@
   font-weight: 500;
   font-style: normal;
   line-height: 1.175;
+  color: var(--color-black);
 
   @include o-heading-link;
 }
@@ -67,6 +71,7 @@
   font-weight: 500;
   font-style: normal;
   line-height: 1.16;
+  color: var(--color-black);
 
   @include o-heading-link;
 }
@@ -77,6 +82,7 @@
   font-weight: normal;
   font-style: normal;
   line-height: 1.2;
+  color: var(--color-black);
 
   @include o-heading-link;
 }
@@ -225,6 +231,25 @@
 
   svg path {
     fill: currentcolor;
+  }
+}
+
+/**
+ * Blockquote
+ */
+
+ @mixin o-blockquote {
+  padding-left: var(--space);
+  border-left: var(--border);
+
+  p {
+    @include o-heading--sm;
+  }
+
+  cite {
+    display: block;
+    margin-top: var(--space);
+    @include u-font--sm;
   }
 }
 

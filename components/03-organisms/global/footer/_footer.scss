@@ -1,3 +1,27 @@
 /* ------------------------------------*\
     $FOOTER
 \*------------------------------------ */
+
+.c-footer {
+  &__container {
+    display: flex;
+    gap: var(--space);
+    flex-direction: column;
+    padding-top: var(--space);
+    padding-bottom: var(--space);
+
+    @include media(">medium") {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    &--bottom {
+      align-items: center;
+      border-top: var(--border);
+    }
+  }
+
+  &__legal {
+    gap: var(--space-sm);
+  }
+}

@@ -16,14 +16,16 @@
     }
   }
 
-  > *:first-child {
-    margin-top: 0;
-    padding-top: 0;
-  }
-
-  section + section {
+  section + section,
+  style + section {
     position: relative;
     margin-top: var(--space-super);
+  }
+
+  > *:first-child,
+  > style:first-child + section {
+    margin-top: 0;
+    padding-top: 0;
   }
 
   > h1,
@@ -33,16 +35,16 @@
   > h5,
   > h6 {
     padding-top: var(--space);
-    margin-bottom: var(--space-lg);
+    margin-bottom: calc(var(--space-sm) * -1);
   }
 
-  > p a,
-  > a {
+  > p a:not(.o-button),
+  > a:not(.o-button) {
     @include o-link;
   }
 
   > hr {
-    margin: var(--space-lg) auto;
+    margin: var(--space-xl) auto;
   }
 
   > ul,
@@ -51,20 +53,5 @@
   > ol li ul {
     margin-left: var(--space);
     @include body-copy;
-  }
-
-  figure {
-    margin-bottom: var(--space-lg);
-
-    img {
-      border-radius: var(--border-radius);
-      overflow: hidden;
-    }
-  }
-
-  .o-heading + .o-heading {
-    margin-top: -var(--space-lg);
-    margin-bottom: var(--space-xl);
-    padding-top: var(--space-xs);
   }
 }

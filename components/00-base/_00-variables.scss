@@ -158,7 +158,7 @@ $grid-max-width: $breakpoint-xl;
 /**
  * Spacing.
  */
- :root {
+:root {
   --space: 20px;
   --space-xs: calc(var(--space) / 4);
   --space-sm: calc(var(--space) / 2);
@@ -166,6 +166,14 @@ $grid-max-width: $breakpoint-xl;
   --space-lg: calc(var(--space) * 2);
   --space-xl: calc(var(--space) * 3);
   --space-xxl: calc(var(--space) * 4);
+  --space-super: calc(var(--space) * 6);
+}
+
+/* Medium Breakpoint */
+@media screen and (min-width: $breakpoint-md) {
+  :root {
+    --space-super: calc(var(--space) * 8);
+  }
 }
 
 /**

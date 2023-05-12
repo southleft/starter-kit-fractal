@@ -1,4 +1,6 @@
 {
+  "status": "wip",
+  "title": "Footer nav",
   "context": {
     "footer_nav": {
       "items": [

@@ -3,13 +3,5 @@
   <div class="{{ bem(base_class, 'container') }} l-container">
     {% render "@logo" %}
     {% render "@primary-nav" %}
-    {% include "@button" with {
-      "button": {
-        "text": "Button",
-        "url": "/",
-        "modifiers": "outline",
-        "extra": "u-hide-until--l"
-      }
-    } %}
   </div>
 </header>

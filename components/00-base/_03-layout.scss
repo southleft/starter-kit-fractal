@@ -63,43 +63,6 @@
 }
 
 .l-main {
-  padding-top: var(--space-lg);
-  padding-bottom: var(--space-lg);
-}
-
-.has-sidebar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: stretch;
-
-  @include media(">medium") {
-    flex-wrap: nowrap;
-  }
-
-  > article {
-    width: 100%;
-    flex: 1;
-
-    @include media(">medium") {
-      width: var(--main-width);
-    }
-  }
-
-  > aside {
-    width: 100%;
-    margin-top: var(--space-lg);
-
-    @include media(">medium") {
-      margin-top: 0;
-      margin-left: var(--space);
-      min-width: var(--sidebar-width);
-      max-width: var(--sidebar-width);
-    }
-
-    @include media(">large") {
-      margin-left: var(--space-lg);
-    }
-  }
+  padding-bottom: var(--space-xxl);
 }
 

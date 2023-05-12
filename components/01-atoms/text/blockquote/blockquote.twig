@@ -1,0 +1,11 @@
+{% if blockquote.text %}
+  {% set base_class = blockquote.base_class|default('o-blockquote') %}
+  <div class="{{ bem(base_class, blockquote.element, blockquote.modifiers, blockquote.extra) }}">
+    <p>{{ blockquote.text }}</p>
+    {% if blockquote.citation %}
+      <cite class="{{ bem(base_class, "citation") }}">
+        {{ blockquote.citation }}
+      </cite>
+    {% endif %}
+  </div>
+{% endif %}

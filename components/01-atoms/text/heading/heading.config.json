@@ -1,14 +1,24 @@
 {
+  "status": "wip",
   "title": "Heading",
-  "default": "xxl",
+  "default": "default",
   "context": {
     "heading": {
-      "size": "xxl",
       "level": "1",
       "text": "H1 Lorem Ipsum Dolor Vestibulum"
     }
   },
   "variants": [
+    {
+      "name": "xxl",
+      "context": {
+        "heading": {
+          "size": "xxl",
+          "level": "1",
+          "text": "H1 Lorem Ipsum Dolor Vestibulum"
+        }
+      }
+    },
     {
       "name": "xl",
       "context": {

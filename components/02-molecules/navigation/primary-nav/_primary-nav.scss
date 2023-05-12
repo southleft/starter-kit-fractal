@@ -1,3 +1,60 @@
 /* ------------------------------------*\
     $PRIMARY NAV
 \*------------------------------------ */
+
+.c-primary-nav {
+  ul {
+    list-style-type: none;
+  }
+
+  &__parent-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__parent-list-item {
+    position: relative;
+
+    &.this-is-active {
+      .c-primary-nav__child-list {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .c-primary-nav__icon {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__child-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  &__link-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  &__link {
+    display: flex;
+    white-space: nowrap;
+    background-color: var(--color-white);
+    padding: var(--space-xs) var(--space-sm);
+
+    .c-primary-nav__link-wrap & {
+      padding-right: var(--space-xs);
+    }
+  }
+
+  &__icon {
+    transition: var(--transition-all);
+    transform: rotate(0);
+    transform-origin: center center;
+  }
+}

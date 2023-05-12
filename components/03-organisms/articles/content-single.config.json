@@ -1,0 +1,138 @@
+{
+  "status": "wip",
+  "title": "Content Single",
+  "context": {
+    "content": {
+      "kicker": "Kicker",
+      "title": "Single page title",
+      "image": {
+        "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/960/720 960w",
+        "src": "https://picsum.photos/480/360",
+        "alt": "Alt text",
+        "caption": "This is the caption"
+      },
+      "body": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare. Nulla ut sapien scelerisque, porttitor justo ac, fermentum velit. Ut id nisl ex. Nam vestibulum, velit at eleifend blandit, lectus nisi volutpat risus, at posuere nisl libero scelerisque eros. Maecenas tincidunt rhoncus ex eu cursus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur aliquet erat in neque congue, pulvinar commodo massa tincidunt. Proin imperdiet efficitur tellus, sit amet blandit augue dapibus at. Vestibulum hendrerit ante eget sodales tincidunt. Aliquam et porttitor sem. Integer id sollicitudin augue, non auctor dolor. Aenean ipsum mi, dignissim gravida urna sed, posuere eleifend eros. Phasellus nec neque convallis, mattis quam sed, feugiat ante. Donec et leo mi. Donec nibh nibh, feugiat in gravida quis, hendrerit eget lorem.</p><p>Curabitur varius elit malesuada purus rhoncus venenatis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nunc eu elit ac mi bibendum ullamcorper. Duis ultrices euismod elit nec molestie. Nunc tempor sapien non bibendum ornare. Ut tincidunt bibendum neque, sit amet scelerisque erat aliquet et. Sed nisi mauris, fringilla eget facilisis vitae, cursus eu mauris. Proin elit sapien, tempus id mi in, dictum ornare urna. Nullam odio massa, congue quis orci at, ullamcorper fermentum ipsum. Suspendisse tristique pharetra tempor. Etiam vel ipsum ultricies, pharetra magna sit amet, pharetra nunc.</p>",
+      "includes": [
+        {
+          "name": "button",
+          "context": {
+            "button": {
+              "url": "/",
+              "text": "Button"
+            }
+          }
+        },
+        {
+          "name": "hr"
+        },
+        {
+          "name": "heading",
+          "context": {
+            "heading": {
+              "level": "2",
+              "text": "Heading Level 2"
+            }
+          }
+        },
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare. Nulla ut sapien scelerisque, porttitor justo ac, fermentum velit. Ut id nisl ex. Nam vestibulum, velit at eleifend blandit, lectus nisi volutpat risus, at posuere nisl libero scelerisque eros. Maecenas tincidunt rhoncus ex eu cursus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur aliquet erat in neque congue, pulvinar commodo massa tincidunt. Proin imperdiet efficitur tellus, sit amet blandit augue dapibus at. Vestibulum hendrerit ante eget sodales tincidunt. Aliquam et porttitor sem. Integer id sollicitudin augue, non auctor dolor. Aenean ipsum mi, dignissim gravida urna sed, posuere eleifend eros. Phasellus nec neque convallis, mattis quam sed, feugiat ante. Donec et leo mi. Donec nibh nibh, feugiat in gravida quis, hendrerit eget lorem.</p>"
+            }
+          }
+        },
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<ul><li>List item<ul><li>Sub List item</li><li>Sub List item</li><li>Sub List item</li></ul></li><li>List item</li><li>List item</li><li>List item</li></ul>"
+            }
+          }
+        },
+        {
+          "name": "heading",
+          "context": {
+            "heading": {
+              "level": "3",
+              "text": "Heading Level 3"
+            }
+          }
+        },
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare. Nulla ut sapien scelerisque, porttitor justo ac, fermentum velit. Ut id nisl ex. Nam vestibulum, velit at eleifend blandit, lectus nisi volutpat risus, at posuere nisl libero scelerisque eros. Maecenas tincidunt rhoncus ex eu cursus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur aliquet erat in neque congue, pulvinar commodo massa tincidunt. Proin imperdiet efficitur tellus, sit amet blandit augue dapibus at. Vestibulum hendrerit ante eget sodales tincidunt. Aliquam et porttitor sem. Integer id sollicitudin augue, non auctor dolor. Aenean ipsum mi, dignissim gravida urna sed, posuere eleifend eros. Phasellus nec neque convallis, mattis quam sed, feugiat ante. Donec et leo mi. Donec nibh nibh, feugiat in gravida quis, hendrerit eget lorem.</p>"
+            }
+          }
+        },
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<ol><li>List item<ul><li>Sub List item</li><li>Sub List item</li><li>Sub List item</li></ul></li><li>List item</li><li>List item</li><li>List item</li></ol>"
+            }
+          }
+        },
+        {
+          "name": "heading",
+          "context": {
+            "heading": {
+              "level": "4",
+              "text": "Heading Level 4"
+            }
+          }
+        },
+        {
+          "name": "figure"
+        },
+        {
+          "name": "blockquote"
+        },
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare. Nulla ut sapien scelerisque, porttitor justo ac, fermentum velit. Ut id nisl ex. Nam vestibulum, velit at eleifend blandit, lectus nisi volutpat risus, at posuere nisl libero scelerisque eros. Maecenas tincidunt rhoncus ex eu cursus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur aliquet erat in neque congue, pulvinar commodo massa tincidunt. Proin imperdiet efficitur tellus, sit amet blandit augue dapibus at. Vestibulum hendrerit ante eget sodales tincidunt. Aliquam et porttitor sem. Integer id sollicitudin augue, non auctor dolor. Aenean ipsum mi, dignissim gravida urna sed, posuere eleifend eros. Phasellus nec neque convallis, mattis quam sed, feugiat ante. Donec et leo mi. Donec nibh nibh, feugiat in gravida quis, hendrerit eget lorem.</p>"
+            }
+          }
+        },
+        {
+          "name": "heading",
+          "context": {
+            "heading": {
+              "level": "5",
+              "text": "Heading Level 5"
+            }
+          }
+        },
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare. Nulla ut sapien scelerisque, porttitor justo ac, fermentum velit. Ut id nisl ex. Nam vestibulum, velit at eleifend blandit, lectus nisi volutpat risus, at posuere nisl libero scelerisque eros. Maecenas tincidunt rhoncus ex eu cursus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur aliquet erat in neque congue, pulvinar commodo massa tincidunt. Proin imperdiet efficitur tellus, sit amet blandit augue dapibus at. Vestibulum hendrerit ante eget sodales tincidunt. Aliquam et porttitor sem. Integer id sollicitudin augue, non auctor dolor. Aenean ipsum mi, dignissim gravida urna sed, posuere eleifend eros. Phasellus nec neque convallis, mattis quam sed, feugiat ante. Donec et leo mi. Donec nibh nibh, feugiat in gravida quis, hendrerit eget lorem.</p>"
+            }
+          }
+        },
+        {
+          "name": "heading",
+          "context": {
+            "heading": {
+              "level": "6",
+              "text": "Heading Level 6"
+            }
+          }
+        },
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare. Nulla ut sapien scelerisque, porttitor justo ac, fermentum velit. Ut id nisl ex. Nam vestibulum, velit at eleifend blandit, lectus nisi volutpat risus, at posuere nisl libero scelerisque eros. Maecenas tincidunt rhoncus ex eu cursus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur aliquet erat in neque congue, pulvinar commodo massa tincidunt. Proin imperdiet efficitur tellus, sit amet blandit augue dapibus at. Vestibulum hendrerit ante eget sodales tincidunt. Aliquam et porttitor sem. Integer id sollicitudin augue, non auctor dolor. Aenean ipsum mi, dignissim gravida urna sed, posuere eleifend eros. Phasellus nec neque convallis, mattis quam sed, feugiat ante. Donec et leo mi. Donec nibh nibh, feugiat in gravida quis, hendrerit eget lorem.</p>"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
