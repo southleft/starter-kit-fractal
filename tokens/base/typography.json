@@ -1,11 +1,11 @@
 {
   "font-family": {
     "primary": {
-      "value": "Noto Sans",
+      "value": "GT America",
       "type": "fontFamilies"
     },
     "secondary": {
-      "value": "Noto Serif",
+      "value": "Signifier",
       "type": "fontFamilies"
     }
   },
