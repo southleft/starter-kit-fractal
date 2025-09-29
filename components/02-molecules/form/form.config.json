@@ -1,5 +1,5 @@
 {
-  "status": "wip",
+  "status": "prototype",
   "title": "Forms",
   "context": {
     "form": {
@@ -12,11 +12,11 @@
           "type": "input",
           "value": {
             "input": {
-              "type": "text",
-              "name": "name",
-              "label": "Name",
+              "type": "email",
+              "name": "email",
+              "label": "Username",
               "attributes": {
-                "placeholder": "First & Last Name"
+                "placeholder": "Enter email address"
               }
             }
           }
@@ -25,25 +25,193 @@
           "type": "input",
           "value": {
             "input": {
-              "type": "email",
-              "name": "email",
-              "label": "Email",
+              "type": "password",
+              "name": "password",
+              "label": "Password",
               "attributes": {
-                "placeholder": "Email address"
+                "placeholder": "Email password"
+              }
+            }
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "type": "button",
+          "value": {
+            "button": {
+              "text": "Login",
+              "attributes": {
+                "type": "submit"
               }
             }
           }
         },
         {
-          "type": "button",
+          "type": "link",
           "value": {
-            "button": {
+            "link": {
               "url": "/",
-              "text": "Submit"
+              "text": "Sign up",
+              "modifiers": "secondary",
+              "extra": "u-text-decoration--underline"
             }
           }
         }
       ]
     }
-  }
+  },
+  "variants": [
+    {
+      "name": "search",
+      "context": {
+        "form": {
+          "modifiers": "inline",
+          "extra": "js-form-search",
+          "fields": [
+            {
+              "type": "input",
+              "value": {
+                "input": {
+                  "type": "search",
+                  "name": "search",
+                  "label": "Search",
+                  "label_hidden": true,
+                  "attributes": {
+                    "placeholder": "Search..."
+                  }
+                }
+              }
+            }
+          ],
+          "buttons": [
+            {
+              "type": "button",
+              "value": {
+                "button": {
+                  "attributes": {
+                    "aria-label": "Clear"
+                  },
+                  "icon": {
+                    "name": "close",
+                    "size": "md"
+                  },
+                  "modifiers": ["clear", "icon"]
+                }
+              }
+            },
+            {
+              "type": "button",
+              "value": {
+                "button": {
+                  "attributes": {
+                    "type": "submit",
+                    "aria-label": "Search"
+                  },
+                  "icon": {
+                    "name": "search",
+                    "size": "md"
+                  },
+                  "modifiers": ["search"]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "filter",
+      "context": {
+        "form": {
+          "fields": [
+            {
+              "type": "input",
+              "value": {
+                "input": {
+                  "type": "search",
+                  "name": "search",
+                  "label": "Search",
+                  "label_hidden": true,
+                  "attributes": {
+                    "placeholder": "Search..."
+                  }
+                }
+              }
+            },
+            {
+              "type": "select",
+              "value": {
+                "select": {
+                  "name": "category",
+                  "label": "Category",
+                  "options": [
+                    {
+                      "value": "select-one",
+                      "text": "Select a category"
+                    },
+                    {
+                      "value": "category-1",
+                      "text": "Category 1"
+                    },
+                    {
+                      "value": "category-2",
+                      "text": "Category 2"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "select",
+              "value": {
+                "select": {
+                  "name": "sort",
+                  "label": "Sort By",
+                  "options": [
+                    {
+                      "value": "select-one",
+                      "text": "Select one"
+                    },
+                    {
+                      "value": "date",
+                      "text": "Date"
+                    },
+                    {
+                      "value": "title",
+                      "text": "Title"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "buttons": [
+            {
+              "type": "button",
+              "value": {
+                "button": {
+                  "text": "Submit",
+                  "attributes": {
+                    "type": "submit"
+                  }
+                }
+              }
+            },
+            {
+              "type": "link",
+              "value": {
+                "link": {
+                  "url": "/",
+                  "text": "Reset Filter",
+                  "modifiers": "secondary",
+                  "extra": "u-text-decoration--underline"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

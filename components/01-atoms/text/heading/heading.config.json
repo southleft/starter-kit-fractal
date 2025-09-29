@@ -1,11 +1,10 @@
 {
-  "status": "wip",
+  "status": "prototype",
   "title": "Heading",
-  "default": "default",
   "context": {
     "heading": {
       "level": "1",
-      "text": "H1 Lorem Ipsum Dolor Vestibulum"
+      "text": "Heading"
     }
   },
   "variants": [
@@ -14,8 +13,7 @@
       "context": {
         "heading": {
           "size": "xxl",
-          "level": "1",
-          "text": "H1 Lorem Ipsum Dolor Vestibulum"
+          "level": "1"
         }
       }
     },
@@ -24,38 +22,34 @@
       "context": {
         "heading": {
           "size": "xl",
-          "level": "2",
-          "text": "H2 Lorem Ipsum Dolor Vestibulum"
+          "level": "2"
         }
       }
     },
     {
-      "name": "l",
+      "name": "lg",
       "context": {
         "heading": {
           "size": "lg",
-          "level": "3",
-          "text": "H3 Lorem Ipsum Dolor Vestibulum"
+          "level": "3"
         }
       }
     },
     {
-      "name": "m",
+      "name": "md",
       "context": {
         "heading": {
           "size": "md",
-          "level": "4",
-          "text": "H4 Lorem Ipsum Dolor Vestibulum"
+          "level": "4"
         }
       }
     },
     {
-      "name": "s",
+      "name": "sm",
       "context": {
         "heading": {
           "size": "sm",
-          "level": "5",
-          "text": "H5 Lorem Ipsum Dolor Vestibulum"
+          "level": "5"
         }
       }
     },
@@ -64,8 +58,7 @@
       "context": {
         "heading": {
           "size": "xs",
-          "level": "6",
-          "text": "H6 Lorem Ipsum Dolor Vestibulum"
+          "level": "6"
         }
       }
     }

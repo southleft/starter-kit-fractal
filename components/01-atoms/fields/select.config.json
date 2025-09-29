@@ -1,0 +1,61 @@
+{
+  "status": "prototype",
+  "title": "Select",
+  "context": {
+    "select": {
+      "name": "select",
+      "label": "Label",
+      "options": [
+        {
+          "text": "Select one",
+          "value": "select-one"
+        },
+        {
+          "text": "Option 1",
+          "value": "option-1"
+        },
+        {
+          "text": "Option 2",
+          "value": "option-2"
+        }
+      ],
+      "field_note": {
+        "text": "This is a field note."
+      }
+    }
+  },
+  "variants": [
+    {
+      "name": "disabled",
+      "context": {
+        "select": {
+          "attributes": {
+            "disabled": true
+          }
+        }
+      }
+    },
+    {
+      "name": "error",
+      "context": {
+        "select": {
+          "error": true,
+          "error_note": {
+            "text": "This is an error message."
+          },
+          "field_note": false
+        }
+      }
+    },
+    {
+      "name": "required",
+      "context": {
+        "select": {
+          "attributes": {
+            "required": true
+          }
+        }
+      }
+    }
+  ]
+}

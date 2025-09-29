@@ -1,0 +1,66 @@
+/* ------------------------------------*\
+  $SPACING
+\*------------------------------------ */
+
+$sizes: (
+  "": var(--ds-space),
+  --xxs: var(--ds-space-xxs),
+  --xs: var(--ds-space-xs),
+  --sm: var(--ds-space-sm),
+  --md: var(--ds-space-md),
+  --lg: var(--ds-space-lg),
+  --xl: var(--ds-space-xl),
+  --xxl: var(--ds-space-xxl),
+  --super: var(--ds-space-super),
+  --zero: 0
+);
+
+$sides: (
+  "": "",
+  --top: "-top",
+  --bottom: "-bottom",
+  --left: "-left",
+  --right: "-right"
+);
+
+@each $size_key, $size_value in $sizes {
+  .u-spacing#{$size_key} {
+    & > * + * {
+      margin-top: #{$size_value};
+    }
+  }
+
+  .u-gap#{$size_key} {
+    gap: #{$size_value};
+  }
+
+  @each $side_key, $side_value in $sides {
+    .u-padding#{$size_key}#{$side_key} {
+      padding#{$side_value}: #{$size_value};
+    }
+
+    .u-space#{$size_key}#{$side_key} {
+      margin#{$side_value}: #{$size_value};
+    }
+  }
+}
+
+.u-spacing--left {
+  & > * + * {
+    margin-left: var(--ds-space);
+  }
+}
+
+@include media("<=medium") {
+  body {
+    --ds-space-xxs: 0.125rem;
+    --ds-space-xs: 0.25rem;
+    --ds-space-sm: 0.5rem;
+    --ds-space: 0.75rem;
+    --ds-space-md: 1rem;
+    --ds-space-lg: 1.5rem;
+    --ds-space-xl: 2rem;
+    --ds-space-xxl: 3rem;
+    --ds-space-super: 4rem;
+  }
+}

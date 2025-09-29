@@ -29,9 +29,10 @@ e.g.
 
 ```json
 "scripts": {
-  "dev": "run-p gulp fractal:start",
-  "build": "run-s gulp production && fractal build",
-  "gulp": "gulp",
+  "dev": "run-p gulp:watch fractal:start",
+  "build": "gulp build && fractal build",
+  "build:tokens": "node ./tokens/tokens-config.js",
+  "gulp:watch": "gulp watch",
   "fractal:start": "fractal start --sync",
   "fractal:build": "fractal build"
 }

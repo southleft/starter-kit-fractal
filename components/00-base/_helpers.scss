@@ -1,0 +1,51 @@
+/* ------------------------------------ *\
+  $HELPERS
+\* ------------------------------------ */
+
+/**
+ * Completely remove from the flow but leave available to screen readers.
+ */
+.is-visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+}
+
+/**
+ * Text alignment.
+ */
+.u-text-align--center {
+  text-align: center;
+}
+
+.u-text-align--right {
+  text-align: right;
+}
+
+/**
+ * Text decoration.
+ */
+.u-text-decoration--underline {
+  text-decoration: underline !important;
+}
+
+/**
+ * Alignment.
+ */
+.u-align--center {
+  @include u-align--center;
+}
+
+.u-align--left {
+  margin-left: 0 !important;
+  text-align: left;
+}
+
+.u-align--right {
+  margin-right: 0 !important;
+  text-align: right;
+}

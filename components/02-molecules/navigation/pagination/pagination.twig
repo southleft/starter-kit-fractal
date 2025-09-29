@@ -1,0 +1,60 @@
+{% set base_class = pagination.base_class|default('c-pagination') %}
+
+{% if pagination.items %}
+  {% set pagination_active = "" %}
+  {% for item in pagination.items %}
+    {% if item.active %}
+      {% set pagination_active = loop.index %}
+    {% endif %}
+  {% endfor %}
+  <div class="{{ bem(base_class, pagination.element, pagination.modifiers, pagination.extra) }}">
+    {% include "@button" with {
+      "button": {
+        "icon": {
+          "name": pagination.modifiers == "sm" ? "chevron-left" : "arrow-left",
+          "modifiers": "md"
+        },
+        "attributes": {
+          "aria-label": "Previous"
+        },
+        "disabled": pagination_active == 1 ? true : false,
+        "modifiers": "icon",
+        "extra": bem(base_class, 'button', 'prev')
+      }
+    } %}
+    {% if pagination.modifiers == "sm" %}
+      <div class="{{ bem(base_class, 'counter') }}">
+        <span class="{{ bem(base_class, 'counter', 'active') }}">{{ pagination_active }}</span>
+        <span class="{{ bem(base_class, 'counter', 'divider') }}">/</span>
+        <span class="{{ bem(base_class, 'counter', 'total') }}">{{ pagination.items|length }}</span>
+      </div>
+    {% else %}
+      <div class="{{ bem(base_class, 'items') }}">
+        {% for item in pagination.items %}
+          {% include "@button" with {
+            "button": {
+              "url": item.url,
+              "text": loop.index,
+              "modifiers": item.active ? "secondary" : "icon",
+              "extra": [bem(base_class, 'button', 'item'), ]
+            }
+          } %}
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% include "@button" with {
+      "button": {
+        "icon": {
+          "name": pagination.modifiers == "sm" ? "chevron-right" : "arrow-right",
+          "modifiers": "md"
+        },
+        "attributes": {
+          "aria-label": "Next"
+        },
+        "disabled": pagination_active == pagination.items|length ? true : false,
+        "modifiers": "icon",
+        "extra": bem(base_class, 'button', 'next')
+      }
+    } %}
+  </div>
+{% endif%}

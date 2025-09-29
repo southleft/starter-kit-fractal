@@ -1,8 +1,10 @@
 /* ------------------------------------ *\
-    $CAPTION
+  $CAPTION
 \* ------------------------------------ */
 
 .o-caption,
 figcaption {
-  @include u-font--xs;
+  @include o-typography-body--sm;
+  color: var(--ds-color-content-default-weak);
+  margin-top: var(--ds-space-sm);
 }

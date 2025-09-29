@@ -1,0 +1,30 @@
+@import "_tokens.scss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--ds-font-family-primary);
+  font-size: 1rem;
+  background: var(--ds-color-body-background);
+  color: var(--ds-color-content-default);
+}
+
+.Header {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--ds-color-body-background);
+  color: var(--ds-color-content-default);
+}
+
+.Header-title {
+  background-image: url('../images/logo.svg');
+  background-repeat: no-repeat;
+  text-indent: -9999px;
+  width: 100%;
+  background-size: auto calc(100% - 1rem);
+  background-position: left center;
+  padding: 0;
+  flex: 1;
+}

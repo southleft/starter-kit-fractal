@@ -1,20 +1,48 @@
 /* ------------------------------------*\
-    $HEADER
+  $HEADER
 \*------------------------------------ */
 
+:root {
+  @include media("<=large") {
+    --ds-layout-height-header: 50px;
+  }
+}
+
 .c-header {
-  z-index: var(--z-index-1);
+  position: sticky;
+  top: 0;
+  left: 0;
+  background-color: var(--ds-color-background-default-strong);
+  box-shadow: var(--ds-box-shadow);
+  z-index: var(--ds-z-index-top);
+  padding-right: var(--ds-space);
 
   &__container {
     display: flex;
-    gap: var(--space);
-    flex-direction: column;
-    padding-top: var(--space);
-    padding-bottom: var(--space);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-lg);
+    height: var(--ds-layout-height-header);
+  }
 
-    @include media(">medium") {
+  &__nav {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 0;
+
+    @include media(">large") {
       flex-direction: row;
-      justify-content: space-between;
+    }
+  }
+
+  &__logo {
+    position: relative;
+
+    @include media("<=large") {
+      max-width: 84px;
+      top: 6px;
     }
   }
 }

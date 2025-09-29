@@ -1,11 +1,12 @@
 /* ------------------------------------ *\
-    $DEK
+  $DEK
 \* ------------------------------------ */
 
 .o-dek {
-  @include u-font--md;
+  @include o-typography-body--lg;
+  color: var(--ds-color-content-default-weak);
 
   &--sm {
-    @include u-font--sm;
+    @include o-typography-body--sm;
   }
 }

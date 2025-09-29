@@ -1,0 +1,68 @@
+{
+  "status": "prototype",
+  "title": "Table",
+  "context": {
+    "table": {
+      "heading": {
+        "rows": [
+          {
+            "cells": [
+              {
+                "text": "Heading 1"
+              },
+              {
+                "text": "Heading 2"
+              },
+              {
+                "text": "Heading 3"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "rows": [
+          {
+            "cells": [
+              {
+                "text": "Cell 1"
+              },
+              {
+                "text": "Cell 2"
+              },
+              {
+                "text": "Cell 3"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "text": "Cell 1"
+              },
+              {
+                "text": "Cell 2"
+              },
+              {
+                "text": "Cell 3"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "text": "Cell 1"
+              },
+              {
+                "text": "Cell 2"
+              },
+              {
+                "text": "Cell 3"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

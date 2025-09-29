@@ -1,0 +1,24 @@
+{% set base_class = breadcrumbs.base_class|default('c-breadcrumbs') %}
+{% if breadcrumbs.items %}
+  <nav role="navigation" class="{{ bem(base_class, breadcrumbs.element, breadcrumbs.modifiers, breadcrumbs.extra) }}">
+    {% for item in breadcrumbs.items %}
+      {% include "@link" with {
+        "link": {
+          "text": item.text,
+          "url": item.url,
+          "target": item.target,
+          "extra": bem(base_class, 'link')
+        }
+      } %}
+      {% if not loop.last %}
+        {% include "@icon" with {
+          "icon": {
+            "name": "chevron-right",
+            "modifiers": "md",
+            "extra": bem(base_class, 'icon')
+          }
+        } %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+{% endif %}

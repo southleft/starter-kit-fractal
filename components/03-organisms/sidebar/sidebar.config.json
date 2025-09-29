@@ -1,0 +1,56 @@
+{
+  "status": "prototype",
+  "title": "Sidebar",
+  "context": {
+    "sidebar": {
+      "includes": [
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<p>Sidebar content goes here.</p>"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "page",
+      "context": {
+        "sidebar": {
+          "includes": [
+            {
+              "name": "form--search"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "single",
+      "context": {
+        "sidebar": {
+          "includes": [
+            {
+              "name": "form--search"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "archive",
+      "context": {
+        "sidebar": {
+          "includes": [
+            {
+              "name": "form--search"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

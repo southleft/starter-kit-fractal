@@ -1,0 +1,12 @@
+{
+  "status": "prototype",
+  "title": "Video",
+  "context": {
+    "video": {
+      "src": "/images/video-01.mp4",
+      "caption": {
+        "text": "Caption"
+      }
+    }
+  }
+}

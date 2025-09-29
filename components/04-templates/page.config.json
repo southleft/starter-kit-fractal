@@ -1,0 +1,20 @@
+{
+  "status": "prototype",
+  "title": "Page",
+  "context": {
+    "page_header": {
+      "breadcrumbs": {
+        "items": [
+          {
+            "text": "Home",
+            "url": "/home.html"
+          }
+        ]
+      },
+      "heading": "Page Template"
+    },
+    "content": {
+      "text": "Content goes here."
+    }
+  }
+}

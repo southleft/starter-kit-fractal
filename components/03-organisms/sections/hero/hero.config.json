@@ -1,0 +1,30 @@
+{
+  "status": "prototype",
+  "title": "Hero",
+  "context": {
+    "hero": {
+      "kicker": "Kicker",
+      "heading": "Heading",
+      "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+      "button": {
+        "url": "/",
+        "text": "Button"
+      },
+      "image": {
+        "id": "01",
+        "sources": [
+          {
+            "media": "(min-width: 768px)",
+            "srcset": "https://picsum.photos/600/800"
+          },
+          {
+            "media": "(min-width: 480px)",
+            "srcset": "https://picsum.photos/450/800"
+          }
+        ],
+        "src": "https://picsum.photos/480/360",
+        "alt": "Alt text"
+      }
+    }
+  }
+}

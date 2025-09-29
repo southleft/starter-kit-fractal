@@ -1,7 +1,18 @@
 {% set base_class = header.base_class|default('c-header') %}
-<header role="banner" class="{{ bem(base_class, header.element, header.modifiers, header.extra) }} l-wrap">
+<header role="banner" class="{{ bem(base_class, header.element, header.modifiers, header.extra) }} l-wrap l-container--full">
   <div class="{{ bem(base_class, 'container') }} l-container">
-    {% render "@logo" %}
+    {% render "@logo" with {
+      "logo": {
+        "extra": bem(base_class, 'logo')
+      }
+    } %}
     {% render "@primary-nav" %}
+    {% include "@button" with {
+      "button": {
+        "url":  "#",
+        "text": "Button",
+        "extra": bem(base_class, 'button')
+      }
+    } %}
   </div>
 </header>

@@ -1,0 +1,22 @@
+{
+  "status": "prototype",
+  "title": "Breadcrumbs",
+  "context": {
+    "breadcrumbs": {
+      "items": [
+        {
+          "text": "Home",
+          "url": "/home.html"
+        },
+        {
+          "text": "Sub Page",
+          "url": "/"
+        },
+        {
+          "text": "Sub Sub Page",
+          "url": "/"
+        }
+      ]
+    }
+  }
+}

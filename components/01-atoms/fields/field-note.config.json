@@ -1,0 +1,9 @@
+{
+  "status": "prototype",
+  "title": "Field Note",
+  "context": {
+    "field_note": {
+      "text": "This is a field note."
+    }
+  }
+}

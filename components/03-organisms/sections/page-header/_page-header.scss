@@ -1,0 +1,10 @@
+/* ------------------------------------*\
+  $PAGE-HEADER
+\*------------------------------------ */
+
+.c-page-header {
+  &__container {
+    padding-top: var(--ds-space-super);
+    padding-bottom: var(--ds-space-super);
+  }
+}

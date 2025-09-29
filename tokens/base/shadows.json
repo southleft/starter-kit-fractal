@@ -1,0 +1,37 @@
+{
+  "box-shadow": {
+    "@": {
+      "value": {
+        "x": "0",
+        "y": "10",
+        "blur": "40",
+        "spread": "0",
+        "color": "{color.shadow.default}",
+        "type": "dropShadow"
+      },
+      "type": "boxShadow"
+    },
+    "sm": {
+      "value": {
+        "x": "0",
+        "y": "5",
+        "blur": "20",
+        "spread": "0",
+        "color": "{color.shadow.default}",
+        "type": "dropShadow"
+      },
+      "type": "boxShadow"
+    },
+    "md": {
+      "value": {
+        "x": "0",
+        "y": "0",
+        "blur": "30",
+        "spread": "0",
+        "color": "{color.shadow.default}",
+        "type": "dropShadow"
+      },
+      "type": "boxShadow"
+    }
+  }
+}

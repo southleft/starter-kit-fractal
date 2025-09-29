@@ -1,0 +1,23 @@
+{% set base_class = button.base_class|default('o-button') %}
+{% set button_tag = 'button' %}
+{% if button.url %}
+  {% set button_tag = 'a' %}
+{% endif %}
+{% if button.url or button.text or button.icon %}
+  <{{ button_tag }} class="{{ bem(base_class, button.element, button.modifiers, button.extra) }}"{{ button.url ? ' href="' ~ button.url ~ '"' }}{{ button.target == ' _blank' ? ' target="_blank" rel="noreferrer"' }}{{ button.disabled == true ? " disabled" }} {{ attributes(button.attributes) }}>
+    {% if button.text %}
+      <span class="{{ bem(base_class, 'label') }}">
+        {{ button.text }}
+        {% if button.target == "_blank" %}
+          {% include "@icon" with {
+            "icon": {
+              "name": "external-link",
+              "extra": bem(base_class, 'icon-external-link')
+            }
+          } %}
+        {% endif %}
+      </span>
+    {% endif %}
+    {% include "@icon" with button %}
+  </{{ button_tag }}>
+{% endif %}

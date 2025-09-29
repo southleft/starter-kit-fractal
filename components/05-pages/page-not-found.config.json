@@ -1,0 +1,28 @@
+{
+  "status": "prototype",
+  "title": "Page Not Found",
+  "context": {
+    "page_header": {
+      "breadcrumbs": false,
+      "kicker": "404",
+      "heading": "You look lost!"
+    },
+    "content": {
+      "text": "<p>Give the search bar a whirl and maybe you'll be able to find what you're looking for OR head back to the homepage and go explore!</p>",
+      "includes": [
+        {
+          "name": "button",
+          "context": {
+            "button": {
+              "url": "/homepage.html",
+              "text": "Go to homepage"
+            }
+          }
+        },
+        {
+          "name": "form--search"
+        }
+      ]
+    }
+  }
+}

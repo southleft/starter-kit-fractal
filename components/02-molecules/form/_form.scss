@@ -1,3 +1,103 @@
 /* ------------------------------------*\
-    $FORMS
+  $FORMS
 \*------------------------------------ */
+
+.c-form {
+  &__button-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--ds-space);
+  }
+}
+
+.c-form--inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+
+  & > * + * {
+    margin-top: 0;
+  }
+
+  .o-input {
+    width: 100%;
+  }
+
+  .o-button {
+    width: var(--ds-layout-height-input);
+    height: var(--ds-layout-height-input);
+
+    &--clear {
+      display: none;
+    }
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .c-form__button-group {
+    border: 0;
+    border-top-right-radius: var(--ds-border-radius-input);
+    border-bottom-right-radius: var(--ds-border-radius-input);
+    position: absolute;
+    top: 0;
+    right: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+}
+
+.c-form--newsletter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 320px;
+
+  input[type="email"] {
+    padding-right: calc(#{var(--ds-icon-xl)});
+    border-radius: var(--ds-border-radius-input);
+  }
+
+  button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    text-indent: 9999px;
+    overflow: hidden;
+    width: var(--ds-icon-lg);
+    height: var(--ds-icon-lg);
+    padding: 0;
+    background-color: var(--ds-color-background-primary-default);
+    border-radius: var(--ds-border-radius-input);
+
+    &:hover,
+    &:focus {
+      transform: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mask-repeat: no-repeat;
+      mask-position: center center;
+      mask-size: var(--ds-icon) auto;
+      mask-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iOSIgdmlld0JveD0iMCAwIDE1IDkiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik05LjU5MDk0IDAuMjY1MjA3QzkuOTk2NzYgLTAuMTA5Mzk5IDEwLjYyOTQgLTAuMDg0MDk2MiAxMS4wMDQgMC4zMjE3MjJMMTQuMjM0OCAzLjgyMTY4QzE0LjU4ODQgNC4yMDQ3NCAxNC41ODg0IDQuNzk1MTggMTQuMjM0OCA1LjE3ODI0TDExLjAwNCA4LjY3ODI4QzEwLjYyOTQgOS4wODQxMSA5Ljk5Njc3IDkuMTA5NDEgOS41OTA5NSA4LjczNDgxQzkuMTg1MTMgOC4zNjAyMSA5LjE1OTgyIDcuNzI3NTUgOS41MzQ0MiA3LjMyMTczTDExLjIxNiA1LjQ5OTk3TDEuNSA1LjQ5OTk3QzAuOTQ3NzE0IDUuNDk5OTcgMC40OTk5OTkgNS4wNTIyNSAwLjQ5OTk5OSA0LjQ5OTk3QzAuNDk5OTk5IDMuOTQ3NjggMC45NDc3MTQgMy40OTk5NyAxLjUgMy40OTk5N0wxMS4yMTYgMy40OTk5N0w5LjUzNDQzIDEuNjc4MjlDOS4xNTk4MiAxLjI3MjQ3IDkuMTg1MTMgMC42Mzk4MTMgOS41OTA5NCAwLjI2NTIwN1oiIGZpbGw9IndoaXRlIi8+PC9zdmc+Cg==");
+      background-color: var(--ds-color-content-primary-strong);
+    }
+  }
+
+  br {
+    display: none;
+  }
+}

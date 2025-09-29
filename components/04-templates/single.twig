@@ -1,0 +1,18 @@
+{% extends "@layout" %}
+
+{% set layout = {
+  "modifiers": "single",
+  "extra": ["has-sidebar", "has-sidebar--right"]
+} %}
+
+{% block sections_before %}
+  {% include "@page-header" %}
+{% endblock %}
+
+{% block sidebar %}
+  {% render "@sidebar--single" %}
+{% endblock %}
+
+{% block content %}
+  {% include "@content" %}
+{% endblock %}

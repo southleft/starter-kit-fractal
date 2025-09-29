@@ -1,0 +1,17 @@
+/* ------------------------------------ *\
+  $MEDIA
+\* ------------------------------------ */
+
+img,
+picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.o-background-image {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}

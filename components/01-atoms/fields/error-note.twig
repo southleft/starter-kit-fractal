@@ -1,0 +1,6 @@
+{% if error_note.text %}
+  {% set base_class = error_note.base_class|default('o-error-note') %}
+  <span class="{{ bem(base_class, error_note.element, error_note.modifiers, error_note.extra) }}">
+    {{ error_note.text }}
+  </span>
+{% endif %}

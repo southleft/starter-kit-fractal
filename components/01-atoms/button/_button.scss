@@ -1,0 +1,21 @@
+/* ------------------------------------ *\
+  $BUTTONS
+\* ------------------------------------ */
+
+button,
+input[type="submit"],
+.o-button {
+  @include o-button;
+}
+
+.o-button--secondary {
+  @include o-button--secondary;
+}
+
+.o-button--tertiary {
+  @include o-button--tertiary;
+}
+
+.o-button--icon {
+  @include o-button--icon;
+}

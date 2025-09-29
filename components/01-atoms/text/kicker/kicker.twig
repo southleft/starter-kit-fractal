@@ -1,12 +1,6 @@
 {% if kicker.text %}
   {% set base_class = kicker.base_class|default('o-kicker') %}
   <span class="{{ bem(base_class, kicker.element, kicker.modifiers, kicker.extra) }}">
-    {% if kicker.link %}
-      <a class="{{ base_class.link }}" href="{{ kicker.link }}">
-        {{ kicker.text }}
-      </a>
-    {% else %}
-      {{ kicker.text }}
-    {% endif %}
+    {{ kicker.text }}
   </span>
 {% endif %}

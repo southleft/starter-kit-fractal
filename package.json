@@ -4,26 +4,32 @@
   "dependencies": {
     "@frctl/fractal": "^1.5.13",
     "@frctl/mandelbrot": "^1.9.4",
-    "@frctl/twig": "^1.2.11"
+    "@frctl/twig": "^1.2.13"
   },
   "devDependencies": {
-    "gulp": "^4.0.2",
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "browser-sync": "^3.0.3",
+    "gulp": "^5.0.0",
     "gulp-autoprefixer": "^8.0.0",
+    "gulp-babel": "^8.0.0",
     "gulp-concat": "^2.6.1",
+    "gulp-copy": "^5.0.0",
     "gulp-minify": "^3.1.0",
-    "gulp-run": "^1.7.1",
     "gulp-sass": "^5.0.0",
     "gulp-sass-glob": "^1.1.0",
     "gulp-sass-lint": "^1.4.0",
     "gulp-sourcemaps": "^3.0.0",
-    "gulp4-run-sequence": "^1.0.0",
     "npm-run-all": "^4.1.5",
-    "sass": "^1.43.4"
+    "sass": "^1.43.4",
+    "style-dictionary": "^3.9.2"
   },
   "scripts": {
-    "dev": "run-p gulp fractal:start",
-    "build": "gulp sass && gulp scripts && fractal build",
-    "gulp": "gulp",
+    "dev": "run-p gulp:watch fractal:start",
+    "build": "npm run build:tokens && npm run gulp:build && npm run fractal:build",
+    "build:tokens": "node ./tokens/tokens-config.js",
+    "gulp:build": "gulp build",
+    "gulp:watch": "gulp watch",
     "fractal:start": "fractal start --sync",
     "fractal:build": "fractal build"
   }

@@ -1,0 +1,15 @@
+/* ------------------------------------ *\
+  $LINKS
+\* ------------------------------------ */
+
+.o-link {
+  @include o-link;
+}
+
+.o-link--secondary {
+  @include o-link--secondary;
+}
+
+.o-link--sm {
+  @include o-link--sm;
+}

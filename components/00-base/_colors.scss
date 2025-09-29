@@ -1,0 +1,10 @@
+/* ------------------------------------*\
+  $COLORS
+\*------------------------------------ */
+
+.u-background--default,
+.u-background--inverted,
+.u-background--subtle {
+  background-color: var(--ds-color-body-background);
+  color: var(--ds-color-content-default);
+}

@@ -1,0 +1,30 @@
+{
+  "status": "prototype",
+  "title": "Social Links",
+  "context": {
+    "social_links": {
+      "items": [
+        {
+          "url": "https://facebook.com",
+          "name": "facebook"
+        },
+        {
+          "url": "https://twitter.com",
+          "name": "twitter"
+        },
+        {
+          "url": "https://instagram.com",
+          "name": "instagram"
+        },
+        {
+          "url": "https://linkedin.com",
+          "name": "linkedin"
+        },
+        {
+          "url": "https://youtube.com",
+          "name": "youtube"
+        }
+      ]
+    }
+  }
+}

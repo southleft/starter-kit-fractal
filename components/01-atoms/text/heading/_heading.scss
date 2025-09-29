@@ -1,5 +1,5 @@
 /* ------------------------------------ *\
-    $HEADINGS
+  $HEADINGS
 \* ------------------------------------ */
 
 h1,
@@ -13,30 +13,34 @@ h6 {
 
 .o-heading--xxl,
 h1 {
-  @include o-heading--xxl;
+  @include o-typography-display--lg('bold');
 }
 
 .o-heading--xl,
 h2 {
-  @include o-heading--xl;
+  @include o-typography-display--md('bold');
 }
 
-h3,
-.o-heading--lg {
-  @include o-heading--lg;
+.o-heading--lg,
+h3 {
+  @include o-typography-display--sm('bold');
 }
 
-h4,
-.o-heading--md {
-  @include o-heading--md;
+.o-heading--md,
+h4 {
+  @include o-typography-heading--lg('bold');
 }
 
-h5,
-.o-heading--sm {
-  @include o-heading--sm;
+.o-heading--sm,
+h5 {
+  @include o-typography-heading--md('bold');
 }
 
 .o-heading--xs,
 h6 {
-  @include o-heading--xs;
+  @include o-typography-heading--sm('bold');
+}
+
+.o-heading--xxs {
+  @include o-typography-body--lg('bold');
 }

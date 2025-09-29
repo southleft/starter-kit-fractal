@@ -1,0 +1,113 @@
+/* ------------------------------------ *\
+  $LAYOUT
+\* ------------------------------------ */
+
+section {
+  padding-top: var(--ds-space-super);
+  padding-bottom: var(--ds-space-super);
+}
+
+section + section {
+  margin-top: 0;
+}
+
+/**
+ * Wrapping element to keep content contained and centered.
+ */
+.l-wrap {
+  @include l-wrap;
+}
+
+.l-main {
+  @include l-wrap;
+  @include u-align--center;
+  min-width: auto;
+  max-width: calc(var(--ds-layout-max-width) + (var(--ds-space-lg) * 2));
+  padding-top: var(--ds-space-super);
+  padding-bottom: var(--ds-space-super);
+}
+
+/**
+ * Layout containers - keep content centered and within a maximum width. Also
+ * adjusts left and right padding as the viewport widens.
+ */
+.l-container {
+  @include u-align--center;
+
+  max-width: var(--ds-layout-max-width);
+
+  &--sm {
+    @include u-align--center;
+
+    max-width: var(--ds-layout-max-width-sm);
+  }
+
+  &--md {
+    @include u-align--center;
+
+    max-width: var(--ds-layout-max-width-md);
+  }
+
+  &--lg {
+    @include u-align--center;
+
+    max-width: var(--ds-layout-max-width-lg);
+  }
+
+  &--xl {
+    @include u-align--center;
+
+    max-width: var(--ds-layout-max-width);
+  }
+
+  &--xxl {
+    @include u-align--center;
+
+    max-width: var(--ds-layout-max-width-xxl);
+  }
+}
+
+.l-container--full {
+  @include l-container--full;
+}
+
+.has-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: var(--ds-space-super);
+
+  @include media(">large") {
+    flex-wrap: nowrap;
+  }
+
+  > article {
+    width: 100%;
+    max-width: 100%;
+    flex: 1;
+    z-index: 1;
+    position: relative;
+  }
+
+  > aside {
+    width: 100%;
+    z-index: 2;
+    position: relative;
+
+    @include media(">large") {
+      min-width: var(--ds-layout-width-sidebar);
+      max-width: var(--ds-layout-width-sidebar);
+    }
+  }
+
+  &--right {
+    > article {
+      order: 0;
+    }
+
+    > aside {
+      order: 1;
+    }
+  }
+}

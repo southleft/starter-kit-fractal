@@ -1,0 +1,24 @@
+/* ------------------------------------ *\
+  $VARIABLES
+\* ------------------------------------ */
+
+$ds-breakpoint-xs: 320px;
+$ds-breakpoint-sm: 480px;
+$ds-breakpoint-md: 768px;
+$ds-breakpoint-lg: 1024px;
+$ds-breakpoint-xl: 1260px;
+$ds-breakpoint-xxl: 1440px;
+
+$tests: true;
+$breakpoints: (
+  "xsmall": $ds-breakpoint-xs,
+  "small": $ds-breakpoint-sm,
+  "medium": $ds-breakpoint-md,
+  "large": $ds-breakpoint-lg,
+  "xlarge": $ds-breakpoint-xl,
+  "xxlarge": $ds-breakpoint-xxl
+);
+
+$grid-prefix: "data-grid";
+$grid-columns: 12;
+$grid-gutter: var(--ds-space-lg);

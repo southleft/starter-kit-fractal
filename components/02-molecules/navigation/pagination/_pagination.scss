@@ -1,0 +1,24 @@
+/* ------------------------------------ *\
+  $PAGINATION
+\* ------------------------------------ */
+
+.c-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-xs);
+
+  &__counter {
+    @include o-typography-body--xs('bold');
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-xs);
+  }
+
+  &__button {
+    padding: 0;
+    width: var(--ds-icon-lg);
+    height: var(--ds-icon-lg);
+  }
+}

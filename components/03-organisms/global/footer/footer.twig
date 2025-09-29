@@ -1,36 +1,17 @@
 {% set base_class = footer.base_class|default('c-footer') %}
-<footer class="{{ bem(base_class, footer.element, footer.modifiers, footer.extra) }} l-wrap" role="contentinfo">
-  <div class="{{ bem(base_class, 'container', 'top') }} l-container">
-    {% include "@logo" with {
-      "logo": {
-        "link": "/",
-        "extra": bem(base_class, 'logo')
-      }
-    } %}
-    {% render "@footer-nav" with {
-      "footer_nav": {
-        "extra": bem(base_class, 'nav')
-      }
-    } %}
-  </div>
-  <div class="{{ bem(base_class, 'container', 'bottom') }} l-container u-flex">
-    <div class="{{ bem(base_class, 'legal') }} u-flex u-spacing--lefts">
-      <span class="{{ bem(base_class, 'copyright') }}">
-        © {{ "now"|date('Y') }} {{ _config.project.title }}
-      </span>
-      <span>|</span>
-      {% include "@link" with {
-        "link": {
-          "text": "Privacy Polilcy",
-          "url": "/",
-          "extra": bem(base_class, 'privacy-link')
+<footer class="{{ bem(base_class, footer.element, footer.modifiers, footer.extra) }} l-wrap l-container--full u-background--inverted" role="contentinfo">
+  <div class="{{ bem(base_class, 'container') }} l-container">
+    <div class="{{ bem(base_class, 'content') }}">
+      {% render "@footer-nav" with {
+        "footer_nav": {
+          "extra": bem(base_class, 'nav')
+        }
+      } %}
+      {% render "@social-links" with {
+        "social_links": {
+          "extra": bem(base_class, 'social-links')
         }
       } %}
     </div>
-    {% render "@social-links" with {
-      "social_links": {
-        "extra": bem(base_class, 'social-links')
-      }
-    } %}
   </div>
 </footer>

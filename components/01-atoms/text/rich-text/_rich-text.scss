@@ -1,5 +1,5 @@
 /* ------------------------------------ *\
-    $RICH TEXT
+  $RICH TEXT
 \* ------------------------------------ */
 
 .o-rich-text {
@@ -9,23 +9,7 @@
   pointer-events: auto;
 
   & > * + * {
-    margin-top: var(--space);
-
-    @include media(">medium") {
-      margin-top: var(--space-md);
-    }
-  }
-
-  section + section,
-  style + section {
-    position: relative;
-    margin-top: var(--space-super);
-  }
-
-  > *:first-child,
-  > style:first-child + section {
-    margin-top: 0;
-    padding-top: 0;
+    margin-top: var(--ds-space-md);
   }
 
   > h1,
@@ -34,24 +18,38 @@
   > h4,
   > h5,
   > h6 {
-    padding-top: var(--space);
-    margin-bottom: calc(var(--space-sm) * -1);
+    padding-top: var(--ds-space);
   }
 
+  > *:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  > ul li a:not(.o-button),
   > p a:not(.o-button),
   > a:not(.o-button) {
     @include o-link;
-  }
-
-  > hr {
-    margin: var(--space-xl) auto;
+    text-decoration: underline;
+    display: unset;
   }
 
   > ul,
-  > ul li ul,
-  > ol,
-  > ol li ul {
-    margin-left: var(--space);
-    @include body-copy;
+  > ol {
+    margin-left: var(--ds-space);
+
+    > li:first-child {
+      margin-top: 0;
+    }
+  }
+
+  > ul ul,
+  > ol ol,
+  > ol ul {
+    margin-left: var(--ds-space-md);
+  }
+
+  li {
+    margin-top: var(--ds-space-xs);
   }
 }

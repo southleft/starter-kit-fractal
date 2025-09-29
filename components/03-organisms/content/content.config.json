@@ -1,0 +1,18 @@
+{
+  "status": "prototype",
+  "title": "Content",
+  "context": {
+    "content": {
+      "includes": [
+        {
+          "name": "rich-text",
+          "context": {
+            "rich_text": {
+              "text": "<p>Body content goes here.</p>"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

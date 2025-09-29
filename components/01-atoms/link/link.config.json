@@ -1,0 +1,58 @@
+{
+  "status": "prototype",
+  "title": "Link",
+  "context": {
+    "link": {
+      "text": "Link",
+      "url": "/"
+    }
+  },
+  "variants": [
+    {
+      "name": "with-external-link",
+      "context": {
+        "link": {
+          "target": "_blank",
+          "icon": false
+        }
+      }
+    },
+    {
+      "name": "with-icon",
+      "context": {
+        "link": {
+          "icon": {
+            "name": "arrow-right"
+          }
+        }
+      }
+    },
+    {
+      "name": "with-icon-and-external-link",
+      "context": {
+        "link": {
+          "target": "_blank",
+          "icon": {
+            "name": "arrow-right"
+          }
+        }
+      }
+    },
+    {
+      "name": "small",
+      "context": {
+        "link": {
+          "modifiers": "sm"
+        }
+      }
+    },
+    {
+      "name": "secondary",
+      "context": {
+        "link": {
+          "modifiers": "secondary"
+        }
+      }
+    }
+  ]
+}

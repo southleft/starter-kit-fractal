@@ -1,27 +1,26 @@
 /* ------------------------------------*\
-    $FOOTER
+  $FOOTER
 \*------------------------------------ */
 
 .c-footer {
   &__container {
     display: flex;
-    gap: var(--space);
     flex-direction: column;
-    padding-top: var(--space);
-    padding-bottom: var(--space);
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-lg);
+    padding: var(--ds-space) 0;
 
     @include media(">medium") {
       flex-direction: row;
-      justify-content: space-between;
-    }
-
-    &--bottom {
-      align-items: center;
-      border-top: var(--border);
     }
   }
 
-  &__legal {
-    gap: var(--space-sm);
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space);
   }
 }

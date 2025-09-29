@@ -1,0 +1,73 @@
+{
+  "status": "prototype",
+  "title": "Button",
+  "context": {
+    "button": {
+      "text": "Button",
+      "url": "#"
+    }
+  },
+  "variants": [
+    {
+      "name": "with-external-link",
+      "context": {
+        "button": {
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "name": "with-icon",
+      "context": {
+        "button": {
+          "icon": {
+            "name": "arrow-right"
+          }
+        }
+      }
+    },
+    {
+      "name": "with-icon-and-external-link",
+      "context": {
+        "button": {
+          "target": "_blank",
+          "icon": {
+            "name": "arrow-right"
+          }
+        }
+      }
+    },
+    {
+      "name": "secondary",
+      "context": {
+        "button": {
+          "modifiers": "secondary"
+        }
+      }
+    },
+    {
+      "name": "tertiary",
+      "context": {
+        "button": {
+          "modifiers": "tertiary"
+        }
+      }
+    },
+    {
+      "name": "icon-only",
+      "context": {
+        "button": {
+          "text": "",
+          "target": "",
+          "modifiers": "icon",
+          "icon": {
+            "name": "close"
+          },
+          "attributes": {
+            "aria-label": "Close"
+          }
+        }
+      }
+    }
+  ]
+}

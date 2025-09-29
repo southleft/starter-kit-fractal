@@ -1,8 +1,11 @@
 /* ------------------------------------ *\
-    $KICKER
+  $KICKER
 \* ------------------------------------ */
 
 .o-kicker {
-  @include u-font--sm;
-  display: block;
+  @include o-typography-body--md;
+  color: var(--ds-color-content-secondary-default);
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  font-weight: 800;
 }

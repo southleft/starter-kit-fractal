@@ -1,0 +1,12 @@
+{% set base_class = content.base_class|default('c-content') %}
+{% if content.text or content.includes %}
+  <article class="{{ bem(base_class, content.element, content.modifiers, content.extra) }} l-container--md">
+    {% include "@rich-text" with {
+      "rich_text": {
+        "text": content.text,
+        "includes": content.includes,
+        "extra": bem(base_class, 'text')
+      }
+    } %}
+  </article>
+{% endif %}

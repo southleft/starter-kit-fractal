@@ -1,11 +1,12 @@
 /* ------------------------------------*\
-    $FOOTER NAV
+  $FOOTER NAV
 \*------------------------------------ */
 
 .c-footer-nav {
-  ul {
-    list-style-type: none;
-    display: flex;
-    gap: var(--space);
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: var(--ds-space-lg);
+  row-gap: var(--ds-space);
 }

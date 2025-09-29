@@ -1,0 +1,6 @@
+{% if field_note.text %}
+  {% set base_class = field_note.base_class|default('o-field-note') %}
+  <span class="{{ bem(base_class, field_note.element, field_note.modifiers, field_note.extra) }}">
+    {{ field_note.text }}
+  </span>
+{% endif %}

@@ -1,23 +1,23 @@
 {
-  "status": "wip",
-  "title": "Footer nav",
+  "status": "prototype",
+  "title": "Footer Nav",
   "context": {
     "footer_nav": {
       "items": [
         {
-          "text": "Link 1",
-          "url": "/home.html"
-        },
-        {
-          "text": "Link 2",
+          "text": "Footer Link 1",
           "url": "/"
         },
         {
-          "text": "Link 3",
+          "text": "Footer Link 2",
           "url": "/"
         },
         {
-          "text": "Link 4",
+          "text": "Footer Link 3",
+          "url": "/"
+        },
+        {
+          "text": "Footer Link 4",
           "url": "/"
         }
       ]

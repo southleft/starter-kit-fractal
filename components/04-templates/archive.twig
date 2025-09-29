@@ -1,0 +1,19 @@
+{% extends "@layout" %}
+
+{% set layout = {
+  "modifiers": "archive",
+  "extra": "has-sidebar"
+} %}
+
+{% block sections_before %}
+  {% include "@page-header" %}
+{% endblock %}
+
+{% block sidebar %}
+  {% render "@sidebar--archive" %}
+{% endblock %}
+
+{% block content %}
+  {% include "@content" %}
+{% endblock %}
+

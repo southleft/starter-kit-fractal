@@ -1,5 +1,5 @@
 {
-  "status": "wip",
+  "status": "prototype",
   "title": "Dek",
   "context": {
     "dek": {
@@ -8,7 +8,7 @@
   },
   "variants": [
     {
-      "name": "small",
+      "name": "sm",
       "context": {
         "dek": {
           "modifiers": "sm"
