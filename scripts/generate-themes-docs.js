@@ -14,7 +14,7 @@ function generateThemesDocs() {
     const baseColors = JSON.parse(fs.readFileSync(baseColorsPath, 'utf8'));
     
     // Get available themes
-    const themes = ['default', 'inverted', 'subtle'];
+    const themes = ['default', 'inverted'];
     
     // Start building the markdown content
     let markdown = `---
@@ -28,7 +28,7 @@ This page shows how colors change across different themes. Each theme can overri
 <style>
 .theme-comparison {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
   margin: 2rem 0;
 }
@@ -37,21 +37,7 @@ This page shows how colors change across different themes. Each theme can overri
   padding: 1.5rem;
   border-radius: 8px;
   border: 1px solid #ddd;
-}
-
-.theme-default {
   background: #ffffff;
-}
-
-.theme-inverted {
-  background: #1a1a1a;
-  color: #ffffff;
-  border-color: #444;
-}
-
-.theme-subtle {
-  background: #f8f9fa;
-  border-color: #e9ecef;
 }
 
 .theme-title {
@@ -71,12 +57,8 @@ This page shows how colors change across different themes. Each theme can overri
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: #f8f9fa;
   border-radius: 4px;
-}
-
-.theme-inverted .color-item {
-  background: rgba(255, 255, 255, 0.1);
 }
 
 .color-swatch {
@@ -92,39 +74,63 @@ This page shows how colors change across different themes. Each theme can overri
   font-family: monospace;
 }
 
-.brand-showcase {
+.theme-demo {
   margin: 3rem 0;
   padding: 2rem;
   border-radius: 12px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
 }
 
-.showcase-grid {
+.demo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
   margin-top: 1rem;
 }
 
-.showcase-card {
-  padding: 1rem;
-  border-radius: 8px;
+.demo-section h4 {
   text-align: center;
+  margin-bottom: 1rem;
+  color: #495057;
+}
+
+.demo-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.demo-header {
+  padding: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.demo-content {
+  padding: 1.5rem;
+}
+
+.demo-content p {
+  margin: 0 0 1rem 0;
+}
+
+.demo-content button {
+  cursor: pointer;
+  font-family: inherit;
 }
 </style>
 
 `;
 
-    // Create theme comparison for key colors
+    // Create theme comparison for key semantic colors that exist in theme files
     const keyColors = [
-      { category: 'brand', type: 'primary', shade: '500', name: 'Primary' },
-      { category: 'brand', type: 'secondary', shade: '500', name: 'Secondary' },
-      { category: 'neutral', type: 'light', shade: '100', name: 'Background' },
-      { category: 'neutral', type: 'dark', shade: '900', name: 'Text' },
-      { category: 'utility', type: 'info', shade: '500', name: 'Info' },
-      { category: 'utility', type: 'success', shade: '500', name: 'Success' },
-      { category: 'utility', type: 'warning', shade: '500', name: 'Warning' },
-      { category: 'utility', type: 'danger', shade: '500', name: 'Danger' }
+      { category: 'background', type: 'default-strong', name: 'Background Strong' },
+      { category: 'background', type: 'default', name: 'Background Default' },
+      { category: 'background', type: 'primary-default', name: 'Background Primary' },
+      { category: 'content', type: 'default', name: 'Content Default' },
+      { category: 'content', type: 'primary-default', name: 'Content Primary' },
+      { category: 'border', type: 'default', name: 'Border Default' }
     ];
 
     markdown += `## Theme Comparison\n\n`;
@@ -132,9 +138,8 @@ This page shows how colors change across different themes. Each theme can overri
 
     // Generate each theme section
     themes.forEach(themeName => {
-      const themeClass = `theme-${themeName}`;
       
-      markdown += `  <div class="theme-section ${themeClass}">
+      markdown += `  <div class="theme-section">
     <div class="theme-title">${themeName.charAt(0).toUpperCase() + themeName.slice(1)} Theme</div>
     <div class="color-grid">
 `;
@@ -142,21 +147,106 @@ This page shows how colors change across different themes. Each theme can overri
       keyColors.forEach(colorDef => {
         let colorValue = '#999999'; // fallback
         
-        // Get color value from base colors
-        if (baseColors.color[colorDef.category] && 
-            baseColors.color[colorDef.category][colorDef.type] && 
-            baseColors.color[colorDef.category][colorDef.type][colorDef.shade]) {
-          colorValue = baseColors.color[colorDef.category][colorDef.type][colorDef.shade].value;
+        // Helper function to resolve token references
+        function resolveTokenReference(tokenValue, colors) {
+          if (typeof tokenValue === 'string' && tokenValue.startsWith('{') && tokenValue.endsWith('}')) {
+            const tokenPath = tokenValue.slice(1, -1).split('.');
+            let resolved = colors;
+            for (const segment of tokenPath) {
+              if (resolved && resolved[segment]) {
+                resolved = resolved[segment];
+              } else {
+                return null;
+              }
+            }
+            return resolved && resolved.value ? resolved.value : resolved;
+          }
+          return tokenValue;
         }
         
-        // TODO: Read theme overrides when theme files exist
-        const tokenName = `--ds-color-${colorDef.category}-${colorDef.type}-${colorDef.shade}`;
+        // First, try to get theme override
+        if (themeName !== 'default') {
+          const themeColorsPath = path.join(themesDir, themeName, 'colors.json');
+          if (fs.existsSync(themeColorsPath)) {
+            try {
+              const themeColors = JSON.parse(fs.readFileSync(themeColorsPath, 'utf8'));
+              // Check if theme has override for this color
+              if (themeColors.color && 
+                  themeColors.color[colorDef.category] && 
+                  themeColors.color[colorDef.category][colorDef.type]) {
+                const themeTokenValue = themeColors.color[colorDef.category][colorDef.type].value;
+                const resolvedValue = resolveTokenReference(themeTokenValue, baseColors);
+                if (resolvedValue) {
+                  colorValue = resolvedValue;
+                }
+              }
+            } catch (e) {
+              // Keep fallback value
+            }
+          }
+        }
+        
+        // If no theme override found, try to get from default theme
+        if (colorValue === '#999999') {
+          const defaultThemeColorsPath = path.join(themesDir, 'default', 'colors.json');
+          if (fs.existsSync(defaultThemeColorsPath)) {
+            try {
+              const defaultThemeColors = JSON.parse(fs.readFileSync(defaultThemeColorsPath, 'utf8'));
+              if (defaultThemeColors.color && 
+                  defaultThemeColors.color[colorDef.category] && 
+                  defaultThemeColors.color[colorDef.category][colorDef.type]) {
+                const defaultTokenValue = defaultThemeColors.color[colorDef.category][colorDef.type].value;
+                const resolvedValue = resolveTokenReference(defaultTokenValue, baseColors);
+                if (resolvedValue) {
+                  colorValue = resolvedValue;
+                }
+              }
+            } catch (e) {
+              // Keep fallback value
+            }
+          }
+        }
+        
+        const tokenName = `--ds-color-${colorDef.category}-${colorDef.type}`;
+        
+        // Get the original token reference to show instead of hex
+        let tokenReference = colorValue;
+        if (themeName !== 'default') {
+          const themeColorsPath = path.join(themesDir, themeName, 'colors.json');
+          if (fs.existsSync(themeColorsPath)) {
+            try {
+              const themeColors = JSON.parse(fs.readFileSync(themeColorsPath, 'utf8'));
+              if (themeColors.color && 
+                  themeColors.color[colorDef.category] && 
+                  themeColors.color[colorDef.category][colorDef.type]) {
+                tokenReference = themeColors.color[colorDef.category][colorDef.type].value;
+              }
+            } catch (e) {
+              // Keep resolved value
+            }
+          }
+        } else {
+          // For default theme, get from default theme file
+          const defaultThemeColorsPath = path.join(themesDir, 'default', 'colors.json');
+          if (fs.existsSync(defaultThemeColorsPath)) {
+            try {
+              const defaultThemeColors = JSON.parse(fs.readFileSync(defaultThemeColorsPath, 'utf8'));
+              if (defaultThemeColors.color && 
+                  defaultThemeColors.color[colorDef.category] && 
+                  defaultThemeColors.color[colorDef.category][colorDef.type]) {
+                tokenReference = defaultThemeColors.color[colorDef.category][colorDef.type].value;
+              }
+            } catch (e) {
+              // Keep resolved value
+            }
+          }
+        }
         
         markdown += `      <div class="color-item">
         <div class="color-swatch" style="background-color: ${colorValue};"></div>
         <div class="color-info">
           <div>${colorDef.name}</div>
-          <div style="opacity: 0.7;">${colorValue}</div>
+          <div style="opacity: 0.7; font-family: monospace; font-size: 11px;">${tokenReference}</div>
         </div>
       </div>
 `;
@@ -169,71 +259,79 @@ This page shows how colors change across different themes. Each theme can overri
 
     markdown += `</div>\n\n`;
 
-    // Add brand showcase section
-    markdown += `## Brand Showcase
+    // Add theme demonstration section
+    markdown += `## Theme Demonstration
 
-<div class="brand-showcase">
-  <h3 style="text-align: center; margin-bottom: 1rem;">How themes affect your brand</h3>
-  <div class="showcase-grid">
-    <div class="showcase-card" style="background: var(--ds-color-brand-primary-500, #DD4814); color: white;">
-      <h4>Primary Brand</h4>
-      <p>Main brand color</p>
+<div class="theme-demo">
+  <h3 style="text-align: center; margin-bottom: 2rem;">Same Component, Different Themes</h3>
+  <div class="demo-grid">
+    <div class="demo-section">
+      <h4>Default Theme</h4>
+      <div class="demo-card">
+        <div class="demo-header" style="background: var(--ds-color-background-primary-default); color: var(--ds-color-content-primary-weak);">
+          Card Header
+        </div>
+        <div class="demo-content" style="background: var(--ds-color-background-default-strong); color: var(--ds-color-content-default); border: 1px solid var(--ds-color-border-default);">
+          <p>This is a sample component using semantic tokens.</p>
+          <button style="background: var(--ds-color-background-primary-default); color: var(--ds-color-content-primary-weak); border: 1px solid var(--ds-color-border-default); padding: 0.5rem 1rem; border-radius: 4px;">Button</button>
+        </div>
+      </div>
     </div>
-    <div class="showcase-card" style="background: var(--ds-color-brand-secondary-500, #00ADD0); color: white;">
-      <h4>Secondary Brand</h4>
-      <p>Supporting brand color</p>
-    </div>
-    <div class="showcase-card" style="background: var(--ds-color-neutral-light-100, #ffffff); color: var(--ds-color-neutral-dark-900, #181F20); border: 1px solid var(--ds-color-neutral-light-700, #dbd9d1);">
-      <h4>Neutral Background</h4>
-      <p>Base content areas</p>
+    
+<div class="demo-section">
+      <h4>Inverted Theme</h4>
+      <div class="demo-card" data-theme="inverted">
+        <div class="demo-header" style="background: var(--ds-color-background-primary-default); color: var(--ds-color-content-primary-weak);">
+          Card Header
+        </div>
+        <div class="demo-content" style="background: var(--ds-color-background-default-strong); color: var(--ds-color-content-default); border: 1px solid var(--ds-color-border-default);">
+          <p>This is a sample component using semantic tokens.</p>
+          <button style="background: var(--ds-color-background-primary-default); color: var(--ds-color-content-primary-weak); border: 1px solid var(--ds-color-border-default); padding: 0.5rem 1rem; border-radius: 4px;">Button</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 ## Using Themes
 
-Themes are applied by adding CSS classes that override color tokens:
+Themes are applied using data-theme attributes that override color tokens:
 
-\`\`\`css
-/* Default theme - no class needed */
+`;
+    
+    // Add CSS code block separately to avoid escaping issues
+    markdown += '```css\n';
+    markdown += `/* Default theme - no attribute needed */
 .component {
-  background: var(--ds-color-neutral-light-100);
-  color: var(--ds-color-neutral-dark-900);
+  background: var(--ds-color-background-default);
+  color: var(--ds-color-content-default);
 }
 
 /* Inverted theme */
-.u-background--inverted {
-  --ds-color-neutral-light-100: #1a1a1a;
-  --ds-color-neutral-dark-900: #ffffff;
+[data-theme="inverted"] {
+  --ds-color-background-default-strong: #002229;
+  --ds-color-content-default: #ffffff;
 }
-
-/* Subtle theme */
-.u-background--subtle {
-  --ds-color-neutral-light-100: #f8f9fa;
-  --ds-color-neutral-light-200: #e9ecef;
-}
-\`\`\`
-
-## Theme Implementation
-
-\`\`\`html
-<!-- Default theme -->
+`;
+    markdown += '```\n\n';
+    
+    markdown += `## Theme Implementation\n\n`;
+    
+    // Add HTML code block separately
+    markdown += '```html\n';
+    markdown += `<!-- Default theme -->
 <div class="page-content">
   <div class="card">Default theme content</div>
 </div>
 
 <!-- Inverted theme -->
-<div class="page-content u-background--inverted">
+<div class="page-content" data-theme="inverted">
   <div class="card">Inverted theme content</div>
 </div>
-
-<!-- Subtle theme -->
-<div class="page-content u-background--subtle">
-  <div class="card">Subtle theme content</div>
-</div>
-\`\`\`
-
-**Note:** Run \`npm run generate:themes-docs\` to update this page after modifying theme tokens.
+`;
+    markdown += '```\n\n';
+    
+    markdown += `**Note:** Run \`npm run generate:themes-docs\` to update this page after modifying theme tokens.
 `;
     
     // Write the documentation file

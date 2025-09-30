@@ -83,8 +83,8 @@ StyleDictionary.registerFormat({
       }).filter(Boolean).join('\n'); /* 10 */
 
     /* 11 */
-    if (options.themeName === 'inverted' || options.themeName === 'subtle') {
-      return comment + `.u-background--${options.themeName} {\n${otherVariables}\n}`;
+    if (options.themeName === 'inverted') {
+      return comment + `[data-theme="${options.themeName}"] {\n${otherVariables}\n}`;
     } else {
       return comment + `:root {\n${otherVariables}\n}\n`;
     }
@@ -242,4 +242,3 @@ const styleDictionaryBuildTheme = (themeName) => {
  */
 styleDictionaryBuildTheme('default');
 styleDictionaryBuildTheme('inverted');
-styleDictionaryBuildTheme('subtle');

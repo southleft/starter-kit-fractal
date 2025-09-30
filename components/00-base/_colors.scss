@@ -2,9 +2,8 @@
   $COLORS
 \*------------------------------------ */
 
-.u-background--default,
-.u-background--inverted,
-.u-background--subtle {
+:root,
+[data-theme="inverted"] {
   background-color: var(--ds-color-body-background);
   color: var(--ds-color-content-default);
 }

@@ -62,33 +62,33 @@ Shadow tokens provide consistent elevation and depth effects. This page is auto-
 
 <div class="shadows-grid">
   <div class="shadow-item">
-    <div class="shadow-demo" style="box-shadow: 0px 10px 40px 0px rgba(24, 31, 32, 0.1);">
+    <div class="shadow-demo" style="box-shadow: 0px 10px 40px 0px {color.shadow.dark};">
       Shadow
     </div>
     <div class="shadow-details">
       <div class="shadow-name">default</div>
       <div class="shadow-token">--ds-box-shadow</div>
-      <div class="shadow-value">0px 10px 40px 0px rgba(24, 31, 32, 0.1)</div>
+      <div class="shadow-value">0px 10px 40px 0px {color.shadow.dark}</div>
     </div>
   </div>
   <div class="shadow-item">
-    <div class="shadow-demo" style="box-shadow: 0px 5px 20px 0px rgba(24, 31, 32, 0.1);">
+    <div class="shadow-demo" style="box-shadow: 0px 5px 20px 0px {color.shadow.dark};">
       Shadow
     </div>
     <div class="shadow-details">
       <div class="shadow-name">sm</div>
       <div class="shadow-token">--ds-box-shadow-sm</div>
-      <div class="shadow-value">0px 5px 20px 0px rgba(24, 31, 32, 0.1)</div>
+      <div class="shadow-value">0px 5px 20px 0px {color.shadow.dark}</div>
     </div>
   </div>
   <div class="shadow-item">
-    <div class="shadow-demo" style="box-shadow: 0px 0px 30px 0px rgba(24, 31, 32, 0.1);">
+    <div class="shadow-demo" style="box-shadow: 0px 0px 30px 0px {color.shadow.dark};">
       Shadow
     </div>
     <div class="shadow-details">
       <div class="shadow-name">md</div>
       <div class="shadow-token">--ds-box-shadow-md</div>
-      <div class="shadow-value">0px 0px 30px 0px rgba(24, 31, 32, 0.1)</div>
+      <div class="shadow-value">0px 0px 30px 0px {color.shadow.dark}</div>
     </div>
   </div>
 </div>
