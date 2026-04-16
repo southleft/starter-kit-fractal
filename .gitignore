@@ -1,9 +1,12 @@
-node_modules
-export/*
-!export/.gitkeep
-.vscode
-public/css/main.css
-public/css/main.css.map
-public/js/main.js
-public/js/main-min.js
+node_modules/
 package-lock.json
+.vscode
+public/
+# macOS system files
+.DS_Store
+
+# Ignore everything in the export folder
+export/*
+
+# Do not ignore the export folder itself
+!export/
