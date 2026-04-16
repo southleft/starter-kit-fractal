@@ -1,0 +1,453 @@
+/* ------------------------------------ *\
+  $MIXINS
+\* ------------------------------------ */
+
+/**
+ * Focus ring
+ */
+@mixin o-focus-visible {
+  outline: var(--sl-border-width-md) solid var(--sl-color-border-focus-ring);
+  outline-offset: var(--sl-outline-offset, var(--sl-border-width-md));
+}
+
+@mixin o-focus-visible--inset {
+  outline: var(--sl-border-width-md) solid var(--sl-color-border-focus-ring);
+  outline-offset: var(--sl-outline-offset, calc(var(--sl-border-width-md) * -1));
+}
+
+/**
+ * Blockquote
+ */
+@mixin o-blockquote {
+  padding-left: var(--sl-space);
+  border-left: 4px solid var(--sl-color-background-primary-default);
+
+  p {
+    @include o-typography-heading--sm;
+  }
+
+  cite {
+    display: block;
+    margin-top: var(--sl-space);
+    font-style: italic;
+
+    &::before {
+      content: '— ';
+    }
+  }
+}
+
+/**
+ * Buttons
+ */
+
+@mixin o-button(
+  $background-color: var(--sl-color-background-primary-default),
+  $border-color: var(--sl-color-background-primary-default),
+  $color: var(--sl-color-content-primary-strong),
+  $background-color-hover: var(--sl-color-background-primary-weak),
+  $border-color-hover: var(--sl-color-background-primary-weak),
+  $color-hover: var(--sl-color-content-primary-strong)
+) {
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+  background-color: $background-color;
+  color: $color;
+  padding: var(--sl-space-sm) var(--sl-space-md);
+  transition: all var(--sl-animation-duration) var(--sl-animation-timing);
+  border: var(--sl-border-width-md) solid $border-color;
+  gap: var(--sl-space-sm);
+  border-radius: var(--sl-border-radius-button);
+  transform: translateX(0);
+  @include o-typography-body--md('medium');
+
+  &:focus,
+  &:hover:not(:disabled) {
+    color: $color-hover;
+    background-color: $background-color-hover;
+    border-color: $border-color-hover;
+    transition: all var(--sl-animation-duration) var(--sl-animation-timing);
+
+    svg path {
+      fill: currentcolor;
+    }
+  }
+
+  &:focus-visible {
+    @include o-focus-visible;
+  }
+
+  svg {
+    width: var(--sl-icon);
+    height: var(--sl-icon);
+    min-width: var(--sl-icon);
+
+    path {
+      fill: currentColor;
+    }
+  }
+
+  &:disabled {
+    opacity: var(--sl-opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+@mixin o-button--outlined {
+  @include o-button(
+    transparent,
+    var(--sl-color-content-default),
+    var(--sl-color-content-default),
+    var(--sl-color-background-primary-weak),
+    var(--sl-color-background-primary-weak),
+    var(--sl-color-content-primary-strong)
+  );
+}
+
+@mixin o-button--secondary {
+  @include o-button(
+    var(--sl-color-background-secondary-default),
+    var(--sl-color-background-secondary-default),
+    var(--sl-color-content-secondary-strong),
+    var(--sl-color-background-secondary-weak),
+    var(--sl-color-background-secondary-weak),
+    var(--sl-color-content-secondary-strong)
+  );
+}
+
+@mixin o-button--icon {
+  @include o-button(
+    transparent,
+    transparent,
+    var(--sl-color-content-default-weak),
+    transparent,
+    transparent,
+    var(--sl-color-content-default),
+  );
+  padding: var(--sl-space);
+  border-radius: 0;
+  border: 0;
+
+  svg {
+    width: var(--sl-icon-md);
+    height: var(--sl-icon-md);
+    min-width: var(--sl-icon-md);
+  }
+
+  &:focus-visible {
+    @include o-focus-visible;
+  }
+
+  &:disabled {
+    opacity: var(--sl-opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+/**
+ * Links
+ */
+
+@mixin o-link($color: var(--sl-color-content-primary-default), $color-hover: var(--sl-color-content-primary-weak)) {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+  transition: all var(--sl-animation-duration) var(--sl-animation-timing);
+  color: $color;
+  gap: var(--sl-space-sm);
+  @include o-typography-body--md;
+
+  &:hover,
+  &:focus {
+    color: $color-hover;
+
+    svg path {
+      fill: currentcolor;
+    }
+  }
+
+  &:focus-visible {
+    @include o-focus-visible;
+  }
+
+  svg {
+    width: var(--sl-icon);
+    height: var(--sl-icon);
+    min-width: var(--sl-icon);
+
+    path {
+      fill: currentColor;
+    }
+  }
+
+  i {
+    font-size: var(--sl-icon);
+    color: currentColor;
+  }
+
+  .o-icon + span {
+    text-align: left;
+  }
+}
+
+@mixin o-link--secondary {
+  @include o-link(
+    var(--sl-color-content-secondary-default),
+    var(--sl-color-content-secondary-weak)
+  );
+}
+
+@mixin o-link--tertiary {
+  @include o-link(
+    var(--sl-color-content-default),
+    var(--sl-color-content-default-weak)
+  );
+}
+
+/**
+ * Forms
+ */
+
+@mixin o-input {
+  appearance: none;
+  background-color: var(--sl-color-background-default);
+  color: var(--sl-color-content-default);
+  border: var(--sl-border-width) solid var(--sl-color-border-default);
+  border-radius: var(--sl-border-radius-input);
+  box-shadow: none;
+  padding: var(--sl-space-sm) var(--sl-space);
+  transition: all var(--sl-animation-duration) var(--sl-animation-timing);
+  width: 100%;
+  min-height: var(--sl-input-height, 48px);
+  max-height: var(--sl-input-height, 48px);
+  @include o-typography-body--md;
+
+  &:focus,
+  &:hover {
+    background-color: var(--sl-color-background-default-weak);
+    border-color: var(--sl-color-border-default-weak);
+    outline: 0;
+  }
+
+  &:focus-visible {
+    @include o-focus-visible;
+  }
+}
+
+/*
+ * Align center.
+*/
+
+@mixin u-align--center {
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+/*
+ * Typography
+*/
+
+@mixin o-typography-link($color-link: currentcolor, $color-link-hover: var(--sl-color-content-primary-default)) {
+  a {
+    color: $color-link;
+
+    &:hover,
+    &:focus {
+      color: $color-link-hover;
+    }
+  }
+}
+
+/**
+ * Typography: Body
+ */
+
+@mixin o-typography-body--xs($font-weight: '') {
+  font: var(--sl-typography-body-xs);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+}
+
+@mixin o-typography-body--sm($font-weight: '', $responsive: true) {
+  font: var(--sl-typography-body-sm);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-body-xs);
+    }
+  }
+}
+
+@mixin o-typography-body--md($font-weight: '', $responsive: true) {
+  font: var(--sl-typography-body-md);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-body-sm);
+    }
+  }
+}
+
+@mixin o-typography-body--lg($font-weight: '', $responsive: true) {
+  font: var(--sl-typography-body-lg);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-body-md);
+    }
+  }
+}
+
+/**
+ * Typography: Heading
+ */
+
+@mixin o-typography-heading--sm($font-weight: 'bold', $responsive: true) {
+  font: var(--sl-typography-heading-sm);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+}
+
+@mixin o-typography-heading--md($font-weight: 'bold', $responsive: true) {
+  font: var(--sl-typography-heading-md);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-heading-sm);
+    }
+  }
+}
+
+@mixin o-typography-heading--lg($font-weight: 'bold', $responsive: true) {
+  font: var(--sl-typography-heading-lg);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-heading-md);
+    }
+  }
+}
+
+/**
+ * Typography: Display
+ */
+
+@mixin o-typography-display--sm($font-weight: 'bold', $responsive: true) {
+  font: var(--sl-typography-display-sm);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-heading-lg);
+    }
+  }
+}
+
+@mixin o-typography-display--md($font-weight: 'bold', $responsive: true) {
+  font: var(--sl-typography-display-md);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-display-sm);
+    }
+  }
+}
+
+@mixin o-typography-display--lg($font-weight: 'bold', $responsive: true) {
+  font: var(--sl-typography-display-lg);
+  @include o-typography-link;
+
+  @if $font-weight == 'bold' {
+    font-weight: var(--sl-font-weight-bold) !important;
+  } @else if $font-weight == 'medium' {
+    font-weight: var(--sl-font-weight-medium) !important;
+  }
+
+  @if $responsive == true {
+    @include media("<=medium") {
+      font: var(--sl-typography-display-md);
+    }
+  }
+}
+
+@mixin l-container--full {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+@mixin l-wrap {
+  padding-left: var(--sl-space-lg);
+  padding-right: var(--sl-space-lg);
+  width: 100%;
+}

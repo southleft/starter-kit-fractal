@@ -1,0 +1,201 @@
+/* ------------------------------------ *\
+  Documentation Styles
+  Shared styles for auto-generated token documentation pages.
+  Uses semantic theme tokens only.
+\* ------------------------------------ */
+
+/* ---- Section Caption ---- */
+
+.token-caption {
+  font: var(--sl-typography-body-sm);
+  color: var(--sl-color-content-default-weak);
+  margin-bottom: var(--sl-space);
+}
+
+/* ---- Token Table ---- */
+
+.token-table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate !important;
+  margin: var(--sl-space-md) 0 var(--sl-space-xl) !important;
+  font: var(--sl-typography-body-sm);
+  border: var(--sl-border-width) solid var(--sl-color-border-default);
+  border-radius: var(--sl-border-radius-sm);
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: var(--sl-box-shadow);
+}
+
+.token-table tr {
+  background-color: var(--sl-color-background-default-weak) !important;
+}
+
+.token-table thead th {
+  text-align: left;
+  padding: var(--sl-space-xs) var(--sl-space);
+  border-bottom: var(--sl-border-width) solid var(--sl-color-border-default);
+  font: var(--sl-typography-body-xs-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sl-color-content-default-weak);
+  background-color: var(--sl-color-background-default-strong);
+}
+
+.token-table tbody td {
+  padding: var(--sl-space-sm) var(--sl-space);
+  border-bottom: var(--sl-border-width) solid var(--sl-color-border-default);
+  vertical-align: middle;
+}
+
+.token-table tbody td:has(div) td & ,
+.token-table tbody td:has(div) {
+  text-align: center;
+}
+
+.token-table tbody td > div {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.token-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.token-name {
+  font-family: monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.token-value {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* ---- Token Specimens ---- */
+
+/* Color */
+.token-specimen--color {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: var(--sl-border-width) solid var(--sl-color-border-default-weak);
+}
+
+/* Space */
+.token-specimen--space {
+  background-color: var(--sl-color-background-primary-default);
+  width: 100%;
+  max-width: 200px;
+  min-height: 4px;
+}
+
+/* Border Width */
+.token-specimen--border-width {
+  width: 60px;
+  height: 40px;
+  border-color: var(--sl-color-border-default);
+  border-style: solid;
+  border-radius: var(--sl-border-radius-sm);
+  background: var(--sl-color-background-default-weak);
+}
+
+/* Border Radius */
+.token-specimen--border-radius {
+  width: 48px;
+  height: 48px;
+  border: var(--sl-border-width) solid var(--sl-color-border-default);
+  background: var(--sl-color-background-default-weak);
+}
+
+/* Shadow */
+.token-specimen--shadow {
+  width: 80px;
+  height: 48px;
+  background: var(--sl-color-background-primary-default);
+  border-radius: var(--sl-border-radius-sm);
+}
+
+/* Opacity */
+.token-specimen--opacity {
+  width: 48px;
+  height: 48px;
+  background: var(--sl-color-background-primary-default);
+  border-radius: var(--sl-border-radius-sm);
+}
+
+/* Animation */
+.token-specimen--animation {
+  width: 48px;
+  height: 48px;
+  background: var(--sl-color-background-primary-default);
+  border-radius: var(--sl-border-radius-sm);
+  cursor: pointer;
+}
+
+.token-specimen--animation:hover {
+  transform: scale(1.2);
+}
+
+/* Typography */
+.token-specimen--typography {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+/* Icon size */
+.token-specimen--icon {
+  background: var(--sl-color-background-primary-default);
+  display: inline-block;
+}
+
+/* ---- Code Example ---- */
+
+.token-code {
+  font-family: monospace;
+  font-size: 12px;
+  background: var(--sl-color-background-default-weak);
+  border: var(--sl-border-width) solid var(--sl-color-border-default-weak);
+  padding: var(--sl-space) var(--sl-space-md);
+  border-radius: var(--sl-border-radius-sm);
+  overflow-x: auto;
+  margin-bottom: var(--sl-space-lg);
+  white-space: pre;
+  line-height: 1.6;
+}
+
+/* ---- Icon Gallery ---- */
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sl-space);
+  margin-bottom: var(--sl-space-lg);
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sl-space-xs);
+  padding: var(--sl-space);
+  background: var(--sl-color-background-default-weak);
+  border: var(--sl-border-width) solid var(--sl-color-border-default);
+  border-radius: var(--sl-border-radius-sm);
+  text-align: center;
+}
+
+.icon-item svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-item-name {
+  font-family: monospace;
+  font-size: 10px;
+  word-break: break-all;
+}

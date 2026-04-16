@@ -1,0 +1,35 @@
+{
+  "status": "prototype",
+  "title": "Responsive Image",
+  "default": "image",
+  "context": {
+    "image": {
+      "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/960/720 960w",
+      "src": "https://picsum.photos/480/360",
+      "alt": "Alt text",
+      "caption": "Caption"
+    }
+  },
+  "variants": [
+    {
+      "name": "picture",
+      "context": {
+        "image": {
+          "sources": [
+            {
+              "media": "(min-width: 768px)",
+              "srcset": "https://picsum.photos/960/720"
+            },
+            {
+              "media": "(min-width: 480px)",
+              "srcset": "https://picsum.photos/768/675"
+            }
+          ],
+          "srcset": false,
+          "src": "https://picsum.photos/480/480",
+          "alt": "Alt text"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{% set base_class = background.base_class|default('o-background') %}
+{% if background.src %}
+  {% set background_styles = '' %}
+  {% if background.opacity %}
+    {% set background_styles = background_styles ~ 'opacity: calc(' ~ background.opacity ~ '/100);' %}
+  {% endif %}
+  {% if background.type != 'video' and background.src %}
+    {% set background_styles = background_styles ~ 'background-image: url(' ~ background.src ~ ');' %}
+  {% endif %}
+  <div class="{{ bem(base_class, background.element, background.modifiers, background.extra) }}{{ background.blend_mode ? ' o-background--' ~ background.blend_mode }}" style="{{ background_styles }}"{{ attributes(background.attributes) }}>
+    {% if background.type == 'video' %}
+      <video autoplay loop muted playsinline>
+        <source src="{{ background.src }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    {% endif %}
+  </div>
+{% endif %}

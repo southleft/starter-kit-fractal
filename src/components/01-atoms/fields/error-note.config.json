@@ -1,0 +1,9 @@
+{
+  "status": "prototype",
+  "title": "Error Note",
+  "context": {
+    "error_note": {
+      "text": "This is an error message."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{% extends "@layout" %}
+
+{% set layout = {
+  "modifiers": "archive"
+} %}
+
+{% block sections_before %}
+  {% include "@page-header" %}
+{% endblock %}
+
+{% block content %}
+  {% include "@content" %}
+{% endblock %}
+

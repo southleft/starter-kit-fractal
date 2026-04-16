@@ -1,0 +1,33 @@
+/* ------------------------------------*\
+  $FORMS
+\*------------------------------------ */
+
+.c-form {
+  &__button-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--sl-space);
+  }
+}
+
+.c-form--inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+
+  & > * + * {
+    margin-top: 0;
+  }
+
+  .o-input {
+    width: 100%;
+  }
+
+  .o-button {
+    width: var(--sl-layout-height-input);
+    height: var(--sl-layout-height-input);
+  }
+}

@@ -1,0 +1,38 @@
+{% set base_class = hero.base_class|default('c-hero') %}
+{% if hero.heading or hero.image %}
+  <section class="{{ bem(base_class, hero.element, hero.modifiers, hero.extra) }}{{ hero_background_class }} l-container--full l-wrap">
+    {% include "@background" with hero %}
+    <div class="{{ bem(base_class, 'container') }} l-container--md u-spacing">
+      <div class="{{ bem(base_class, 'heading') }} u-spacing--sm">
+        {% include "@kicker" with {
+          "kicker": {
+            "text": hero.kicker,
+            "extra": bem(base_class, 'kicker')
+          }
+        } %}
+        {% include "@heading" with {
+          "heading": {
+            "level": "1",
+            "size": "xxl",
+            "text": hero.heading,
+            "extra": bem(base_class, 'title')
+          }
+        } %}
+      </div>
+      {% include "@dek" with {
+        "dek": {
+          "text": hero.dek,
+          "extra": bem(base_class, 'dek')
+        }
+      } %}
+      {% include "@button" with {
+        "button": {
+          "url": hero.button.url,
+          "text": hero.button.text,
+          "target": hero.button.target,
+          "extra": bem(base_class, 'button')
+        }
+      } %}
+    </div>
+  </section>
+{% endif %}

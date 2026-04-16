@@ -1,0 +1,6 @@
+{% if kicker.text %}
+  {% set base_class = kicker.base_class|default('o-kicker') %}
+  <span class="{{ bem(base_class, kicker.element, kicker.modifiers, kicker.extra) }}">
+    {{ kicker.text }}
+  </span>
+{% endif %}

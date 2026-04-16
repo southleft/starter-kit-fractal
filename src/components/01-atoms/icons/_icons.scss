@@ -1,0 +1,55 @@
+/* ------------------------------------ *\
+  $ICONS
+\* ------------------------------------ */
+
+.o-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  path {
+    fill: currentcolor;
+  }
+
+  &--xs,
+  &--xs svg {
+    width: var(--sl-icon-sm);
+    height: var(--sl-icon-sm);
+    min-width: var(--sl-icon-sm);
+  }
+
+  &--sm,
+  &--sm svg {
+    width: var(--sl-icon);
+    height: var(--sl-icon);
+    min-width: var(--sl-icon);
+  }
+
+  &--md,
+  &--md svg {
+    width: var(--sl-icon-md);
+    height: var(--sl-icon-md);
+    min-width: var(--sl-icon-md);
+  }
+
+  &--lg,
+  &--lg svg {
+    width: var(--sl-icon-lg);
+    height: var(--sl-icon-lg);
+    min-width: var(--sl-icon-lg);
+  }
+
+  &--xl,
+  &--xl svg {
+    width: var(--sl-icon-xl);
+    height: var(--sl-icon-xl);
+    min-width: var(--sl-icon-xl);
+  }
+
+  &--xxl,
+  &--xxl svg {
+    width: var(--sl-icon-xxl);
+    height: var(--sl-icon-xxl);
+    min-width: var(--sl-icon-xxl);
+  }
+}

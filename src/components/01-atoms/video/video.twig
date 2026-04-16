@@ -1,0 +1,9 @@
+{% set base_class = video.base_class|default('o-video') %}
+{% if video.src %}
+  <div class="{{ bem(base_class, video.element, video.modifiers, video.extra) }}">
+    <video {{ attributes(video.attributes) }}>
+      <source src="{{ video.src }}" type="video/mp4">
+    </video>
+    {% include "@caption" with video %}
+  </div>
+{% endif %}

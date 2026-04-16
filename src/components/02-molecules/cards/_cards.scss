@@ -1,0 +1,11 @@
+/* ------------------------------------*\
+    $CARDS
+\*------------------------------------ */
+
+.c-card {
+  background: var(--sl-color-background-default-weak);
+  border: var(--sl-border-default) solid var(--sl-color-border-default-weak);
+  box-shadow: var(--sl-box-shadow);
+  border-radius: var(--sl-border-radius-card);
+  overflow: hidden;
+}

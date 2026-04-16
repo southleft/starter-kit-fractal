@@ -1,0 +1,20 @@
+{
+  "status": "prototype",
+  "title": "Picture",
+  "context": {
+    "image": {
+      "sources": [
+        {
+          "media": "(min-width: 768px)",
+          "srcset": "https://picsum.photos/960/720"
+        },
+        {
+          "media": "(min-width: 480px)",
+          "srcset": "https://picsum.photos/768/675"
+        }
+      ],
+      "src": "https://picsum.photos/480/480",
+      "alt": "Alt text"
+    }
+  }
+}

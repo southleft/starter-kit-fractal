@@ -1,0 +1,66 @@
+{
+  "status": "prototype",
+  "title": "Heading",
+  "context": {
+    "heading": {
+      "level": "1",
+      "text": "Heading"
+    }
+  },
+  "variants": [
+    {
+      "name": "xxl",
+      "context": {
+        "heading": {
+          "size": "xxl",
+          "level": "1"
+        }
+      }
+    },
+    {
+      "name": "xl",
+      "context": {
+        "heading": {
+          "size": "xl",
+          "level": "2"
+        }
+      }
+    },
+    {
+      "name": "lg",
+      "context": {
+        "heading": {
+          "size": "lg",
+          "level": "3"
+        }
+      }
+    },
+    {
+      "name": "md",
+      "context": {
+        "heading": {
+          "size": "md",
+          "level": "4"
+        }
+      }
+    },
+    {
+      "name": "sm",
+      "context": {
+        "heading": {
+          "size": "sm",
+          "level": "5"
+        }
+      }
+    },
+    {
+      "name": "xs",
+      "context": {
+        "heading": {
+          "size": "xs",
+          "level": "6"
+        }
+      }
+    }
+  ]
+}

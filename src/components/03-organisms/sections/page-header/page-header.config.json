@@ -1,0 +1,9 @@
+{
+  "status": "prototype",
+  "title": "Page Header",
+  "context": {
+    "page_header": {
+      "heading": "This is the page title"
+    }
+  }
+}

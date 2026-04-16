@@ -1,0 +1,87 @@
+/* ------------------------------------ *\
+  $RESET
+\* ------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--sl-color-body-background);
+  color: var(--sl-color-content-default);
+  min-height: 100vh;
+  overflow-x: hidden;
+  @include o-typography-body--md;
+}
+
+blockquote,
+body,
+div,
+figure,
+footer,
+form,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+header,
+html,
+iframe,
+label,
+legend,
+li,
+nav,
+object,
+ol,
+p,
+section,
+table,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+article,
+figure,
+footer,
+header,
+hgroup,
+nav,
+section {
+  display: block;
+}
+
+address {
+  font-style: normal;
+}
+
+img,
+video,
+object,
+svg,
+iframe {
+  max-width: 100%;
+  border: none;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  transition: all var(--sl-animation-duration) var(--sl-animation-timing);
+  color: inherit;
+  cursor: pointer;
+}
+
+hr {
+  border: none;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--sl-color-border-default);
+}

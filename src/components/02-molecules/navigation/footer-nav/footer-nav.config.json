@@ -1,0 +1,26 @@
+{
+  "status": "prototype",
+  "title": "Footer Nav",
+  "context": {
+    "footer_nav": {
+      "items": [
+        {
+          "text": "Footer Link 1",
+          "url": "/"
+        },
+        {
+          "text": "Footer Link 2",
+          "url": "/"
+        },
+        {
+          "text": "Footer Link 3",
+          "url": "/"
+        },
+        {
+          "text": "Footer Link 4",
+          "url": "/"
+        }
+      ]
+    }
+  }
+}

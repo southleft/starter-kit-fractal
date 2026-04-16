@@ -1,0 +1,53 @@
+@import "_tokens.scss";
+@import "_fonts.scss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sl-font-family-primary);
+  font-size: 1rem;
+  background: var(--sl-color-body-background);
+  color: var(--sl-color-content-default);
+}
+
+.Header {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--sl-color-body-background);
+  color: var(--sl-color-content-default);
+}
+
+.Header-title {
+  background-image: url('../images/logo.svg');
+  background-repeat: no-repeat;
+  text-indent: -9999px;
+  width: 100%;
+  background-size: auto calc(100% - 1.5rem);
+  background-position: left center;
+  padding: 0;
+  flex: 1;
+}
+
+.Document-header {
+  border-color: var(--sl-color-border-default);
+
+  h1 {
+    color: var(--sl-color-content-default);
+  }
+}
+
+.Prose {
+  min-width: 100%;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--sl-color-content-default);
+  }
+}
+

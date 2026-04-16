@@ -1,0 +1,15 @@
+/* ------------------------------------ *\
+  $BREAKPOINTS
+\* ------------------------------------ */
+
+$tests: true;
+$breakpoints: (
+  "xsmall": $sl-breakpoint-xs,
+  "small": $sl-breakpoint-sm,
+  "medium": $sl-breakpoint-md,
+  "large": $sl-breakpoint-lg,
+  "xlarge": $sl-breakpoint-xl,
+  "xxlarge": $sl-breakpoint-xxl
+);
+
+@import "./breakpoints/breakpoints";

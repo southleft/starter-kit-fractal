@@ -1,0 +1,15 @@
+{% set base_class = form.base_class|default('c-form') %}
+{% if form.fields or form.buttons %}
+  <form class="{{ bem(base_class, form.element, form.modifiers, form.extra) }}"{{ attributes(form.attributes) }}>
+    {% for item in form.fields %}
+      {% include "@" ~ item.type with item.value %}
+    {% endfor %}
+    {% if form.buttons %}
+      <div class="{{ bem(base_class, 'button-group') }}">
+        {% for item in form.buttons %}
+          {% include "@" ~ item.type with item.value %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </form>
+{% endif %}

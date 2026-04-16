@@ -1,0 +1,21 @@
+/* ------------------------------------ *\
+  $META
+\* ------------------------------------ */
+
+.o-meta {
+  @include o-typography-body--md;
+  color: var(--sl-color-content-default-weak);
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-xs);
+
+  &__text {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-space-xxs);
+  }
+
+  &__icon {
+    color: var(--sl-color-content-primary-default);
+  }
+}

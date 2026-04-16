@@ -1,0 +1,8 @@
+{% set base_class = sidebar.base_class|default('c-sidebar') %}
+{% if sidebar.includes %}
+  <aside class="{{ bem(base_class, sidebar.element, sidebar.modifiers, sidebar.extra) }} u-spacing--lg">
+    {% for item in sidebar.includes %}
+      {% render "@" ~ item.name with item.context %}
+    {% endfor %}
+  </aside>
+{% endif %}

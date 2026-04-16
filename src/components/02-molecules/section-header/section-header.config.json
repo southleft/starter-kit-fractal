@@ -1,0 +1,15 @@
+{
+  "status": "prototype",
+  "title": "Section Header",
+  "context": {
+    "section_header": {
+      "kicker": "Kicker",
+      "heading": "This is the section title",
+      "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+      "button": {
+        "text": "Button",
+        "url": "#"
+      }
+    }
+  }
+}

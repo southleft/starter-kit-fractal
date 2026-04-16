@@ -1,0 +1,16 @@
+{% set base_class = footer_nav.base_class|default('c-footer-nav') %}
+{% if footer_nav.items %}
+  <nav role="navigation" class="{{ bem(base_class, footer_nav.element, footer_nav.modifiers, footer_nav.extra) }}">
+    {% for item in footer_nav.items %}
+      {% include "@link" with {
+        "link": {
+          "text": item.text,
+          "url": item.url,
+          "target": item.target,
+          "modifiers": "sm",
+          "extra": bem(base_class, 'link')
+        }
+      } %}
+    {% endfor %}
+  </nav>
+{% endif %}

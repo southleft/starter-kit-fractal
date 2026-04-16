@@ -1,0 +1,20 @@
+{% set base_class = radio_group.base_class|default('o-radio-group') %}
+{% if radio_group.items %}
+  <div class="{{ bem(base_class, radio_group.element, radio_group.modifiers, radio_group.extra) }} o-form__item">
+    {% if radio_group.label %}
+      <label{{ radio_group.label_hidden ? ' class="is-visually-hidden"' }}>
+        {{ radio_group.label }}
+        {% if radio_group.attributes.required %}
+          <span class="o-asterisk">*</span>
+        {% endif %}
+      </label>
+    {% endif %}
+    <div class="{{ bem(base_class, 'items') }}">
+      {% for radio in radio_group.items %}
+        {% include "@radio" with radio %}
+      {% endfor %}
+    </div>
+    {% include "@field-note" with radio_group %}
+    {% include "@error-note" with radio_group %}
+  </div>
+{% endif %}

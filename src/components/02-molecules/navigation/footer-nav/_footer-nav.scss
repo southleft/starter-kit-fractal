@@ -1,0 +1,12 @@
+/* ------------------------------------*\
+  $FOOTER NAV
+\*------------------------------------ */
+
+.c-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: var(--sl-space-lg);
+  row-gap: var(--sl-space);
+}

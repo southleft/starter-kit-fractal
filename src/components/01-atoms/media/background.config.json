@@ -1,0 +1,11 @@
+{
+  "status": "prototype",
+  "title": "Background",
+  "context": {
+    "background": {
+      "src": "https://picsum.photos/1200/800",
+      "opacity": "80",
+      "blend_mode": "multiply"
+    }
+  }
+}

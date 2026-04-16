@@ -1,0 +1,17 @@
+{% extends "@layout" %}
+
+{% set layout = {
+  "modifiers": "single"
+} %}
+
+{% block sections_before %}
+  {% include "@page-header" %}
+{% endblock %}
+
+{% block sidebar %}
+  {% render "@sidebar--single" %}
+{% endblock %}
+
+{% block content %}
+  {% include "@content" %}
+{% endblock %}

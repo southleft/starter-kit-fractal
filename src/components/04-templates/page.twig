@@ -1,0 +1,13 @@
+{% extends "@layout" %}
+
+{% set layout = {
+  "modifiers": "page"
+} %}
+
+{% block sections_before %}
+  {% include "@page-header" %}
+{% endblock %}
+
+{% block content %}
+  {% include "@content" %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% set base_class = footer.base_class|default('c-footer') %}
+<footer class="{{ bem(base_class, footer.element, footer.modifiers, footer.extra) }} l-container--full l-wrap" data-theme="inverted">
+  <div class="{{ bem(base_class, 'container') }} l-container">
+    <div class="{{ bem(base_class, 'content') }}">
+      {% render "@footer-nav" with {
+        "footer_nav": {
+          "extra": bem(base_class, 'nav')
+        }
+      } %}
+      {% render "@social-links" with {
+        "social_links": {
+          "extra": bem(base_class, 'social-links')
+        }
+      } %}
+    </div>
+  </div>
+</footer>

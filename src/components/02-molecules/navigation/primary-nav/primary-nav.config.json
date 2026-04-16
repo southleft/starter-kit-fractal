@@ -1,0 +1,98 @@
+{
+  "status": "prototype",
+  "title": "Primary Nav",
+  "context": {
+    "primary_nav": {
+      "items": [
+        {
+          "text": "Parent Link 1",
+          "url": "/",
+          "children": [
+            {
+              "text": "Child Link 1",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 2",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 3",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 4",
+              "url": "/"
+            }
+          ]
+        },
+        {
+          "text": "Parent Link 2",
+          "url": "/",
+          "children": [
+            {
+              "text": "Child Link 1",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 2",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 3",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 4",
+              "url": "/"
+            }
+          ]
+        },
+        {
+          "text": "Parent Link 3",
+          "url": "/",
+          "children": [
+            {
+              "text": "Child Link 1",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 2",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 3",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 4",
+              "url": "/"
+            }
+          ]
+        },
+        {
+          "text": "Parent Link 4",
+          "url": "/",
+          "children": [
+            {
+              "text": "Child Link 1",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 2",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 3",
+              "url": "/"
+            },
+            {
+              "text": "Child Link 4",
+              "url": "/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

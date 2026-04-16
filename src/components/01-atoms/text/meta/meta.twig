@@ -1,0 +1,24 @@
+{% set base_class = meta.base_class|default('o-meta') %}
+
+{% if meta.date or meta.category.name %}
+  <div class="{{ bem(base_class, meta.element, meta.modifiers, meta.extra) }}" {{ attributes(meta.attributes) }}>
+    {% include "@icon" with {
+      "icon": {
+        "name": "clock",
+        "modifiers": "md",
+        "extra": bem(base_class, 'icon')
+      }
+    } %}
+    <div class="{{ bem(base_class, 'text') }}">
+      {% if meta.date %}
+        <span class="{{ bem(base_class, 'date') }}">{{ meta.date|date("F j, Y") }}</span>
+      {% endif %}
+      {% if meta.date and meta.category.name %}
+        <span class="{{ bem(base_class, 'divider') }}">•</span>
+      {% endif %}
+      {% if meta.category.name %}
+        <a hre="{{ meta.category.link }}" class="{{ bem(base_class, 'category', '', 'u-text-decoration--underline') }}">{{ meta.category.name }}</a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

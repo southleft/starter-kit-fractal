@@ -1,0 +1,10 @@
+{% extends "@layout" %}
+{% extends "@frontpage" %}
+
+{% block sections_before %}
+  {% render "@hero" %}
+{% endblock %}
+
+{% block content %}
+  {% render "@card-grid" %}
+{% endblock %}

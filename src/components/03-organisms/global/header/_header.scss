@@ -1,0 +1,48 @@
+/* ------------------------------------*\
+  $HEADER
+\*------------------------------------ */
+
+:root {
+  @include media("<=large") {
+    --sl-layout-height-header: 50px;
+  }
+}
+
+.c-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  background-color: var(--sl-color-background-default-strong);
+  box-shadow: var(--sl-box-shadow);
+  z-index: var(--sl-z-index-top);
+  padding-right: var(--sl-space);
+
+  &__container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sl-space-lg);
+    height: var(--sl-layout-height-header);
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 0;
+
+    @include media(">large") {
+      flex-direction: row;
+    }
+  }
+
+  &__logo {
+    position: relative;
+
+    @include media("<=large") {
+      max-width: 84px;
+      top: 6px;
+    }
+  }
+}

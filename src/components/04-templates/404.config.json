@@ -1,0 +1,13 @@
+{
+  "status": "prototype",
+  "title": "404",
+  "context": {
+    "page_header": {
+      "breadcrumbs": false,
+      "heading": "404 Template"
+    },
+    "content": {
+      "text": "Content goes here."
+    }
+  }
+}

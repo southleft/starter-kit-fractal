@@ -1,0 +1,10 @@
+/* ------------------------------------ *\
+  $CAPTION
+\* ------------------------------------ */
+
+.o-caption,
+figcaption {
+  @include o-typography-body--sm;
+  color: var(--sl-color-content-default-weak);
+  margin-top: var(--sl-space-sm);
+}

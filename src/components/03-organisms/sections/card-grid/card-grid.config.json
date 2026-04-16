@@ -1,0 +1,155 @@
+{
+  "status": "prototype",
+  "title": "Card Grid",
+  "context": {
+    "card_grid": {
+      "section_header": {
+        "kicker": "Kicker",
+        "heading": "Title",
+        "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+        "button": {
+          "url": "#",
+          "text": "Button"
+        }
+      },
+      "items": [
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        },
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        },
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        },
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        },
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        },
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        },
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        },
+        {
+          "card": {
+            "kicker": "Kicker",
+            "heading": "This is the title of the card",
+            "dek": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum maximus id nisi ac ornare.",
+            "date": "09/14/2021",
+            "image": {
+              "srcset": "https://picsum.photos/768/576 768w, https://picsum.photos/400/300 960w",
+              "src": "https://picsum.photos/480/360",
+              "alt": "Alt text"
+            },
+            "link": {
+              "url": "https://google.com",
+              "target": "_blank"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

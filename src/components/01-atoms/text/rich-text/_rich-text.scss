@@ -1,0 +1,55 @@
+/* ------------------------------------ *\
+  $RICH TEXT
+\* ------------------------------------ */
+
+.o-rich-text {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: auto;
+
+  & > * + * {
+    margin-top: var(--sl-space-md);
+  }
+
+  > h1,
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6 {
+    padding-top: var(--sl-space);
+  }
+
+  > *:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  > ul li a:not(.o-button),
+  > p a:not(.o-button),
+  > a:not(.o-button) {
+    @include o-link;
+    text-decoration: underline;
+    display: unset;
+  }
+
+  > ul,
+  > ol {
+    margin-left: var(--sl-space);
+
+    > li:first-child {
+      margin-top: 0;
+    }
+  }
+
+  > ul ul,
+  > ol ol,
+  > ol ul {
+    margin-left: var(--sl-space-md);
+  }
+
+  li {
+    margin-top: var(--sl-space-xs);
+  }
+}

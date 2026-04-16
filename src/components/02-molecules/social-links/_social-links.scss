@@ -1,0 +1,16 @@
+/* ------------------------------------*\
+  $SOCIAL-LINKS
+\*------------------------------------ */
+
+.c-social-links {
+  display: flex;
+  gap: var(--sl-space-sm);
+
+  &__item {
+    padding: var(--sl-space-sm);
+    width: var(--sl-icon-lg);
+    min-width: var(--sl-icon-lg);
+    height: var(--sl-icon-lg);
+    border-radius: var(--sl-icon-lg);
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "prototype",
+  "title": "Forms",
+  "context": {
+    "form": {
+      "extra": "u-spacing--md",
+      "attributes": {
+        "action": "/"
+      },
+      "fields": [
+        {
+          "type": "input",
+          "value": {
+            "input": {
+              "type": "email",
+              "name": "email",
+              "label": "Username",
+              "attributes": {
+                "placeholder": "Enter email address"
+              }
+            }
+          }
+        },
+        {
+          "type": "input",
+          "value": {
+            "input": {
+              "type": "password",
+              "name": "password",
+              "label": "Password",
+              "attributes": {
+                "placeholder": "Email password"
+              }
+            }
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "type": "button",
+          "value": {
+            "button": {
+              "text": "Login",
+              "attributes": {
+                "type": "submit"
+              }
+            }
+          }
+        },
+        {
+          "type": "link",
+          "value": {
+            "link": {
+              "url": "/",
+              "text": "Sign up",
+              "modifiers": "secondary",
+              "extra": "u-text-decoration--underline"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "search",
+      "context": {
+        "form": {
+          "modifiers": "inline",
+          "fields": [
+            {
+              "type": "input",
+              "value": {
+                "input": {
+                  "type": "search",
+                  "name": "search",
+                  "label": "Search",
+                  "label_hidden": true,
+                  "attributes": {
+                    "placeholder": "Search..."
+                  }
+                }
+              }
+            }
+          ],
+          "buttons": []
+        }
+      }
+    }
+  ]
+}

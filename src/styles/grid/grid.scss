@@ -1,0 +1,170 @@
+/* stylelint-disable */
+@use "sass:math";
+
+// Breakpoint-specific generators
+@mixin column-generator($suffix) {
+  @for $i from 1 through $grid-columns {
+    // implicit columns (only when divisible so repeat() is valid)
+    @if ($grid-columns % $i == 0) {
+      [#{$grid-prefix}~="grid"][#{$grid-prefix}~="#{$i}\@#{$suffix}"] {
+        grid-template-columns: repeat(math.div($grid-columns, $i), 1fr);
+      }
+    }
+
+    // explicit columns
+    [#{$grid-prefix}~="#{$i}\@#{$suffix}"] {
+      grid-column: span $i / span $i;
+    }
+  }
+
+  @for $i from 1 through $grid-columns {
+    [#{$grid-prefix}~="offset-#{$i}\@#{$suffix}"] {
+      // offset-1 starts in column 2, etc
+      grid-column-start: $i + 1;
+    }
+  }
+
+  [#{$grid-prefix}~="hide\@#{$suffix}"] {
+    display: none !important;
+  }
+
+  [#{$grid-prefix}~="show\@#{$suffix}"] {
+    display: initial !important;
+  }
+
+  [#{$grid-prefix}~="first\@#{$suffix}"] {
+    order: -1;
+  }
+
+  [#{$grid-prefix}~="last\@#{$suffix}"] {
+    order: $grid-columns;
+  }
+}
+
+// grid modifiers
+[#{$grid-prefix}~="grid"] {
+  display: grid !important;
+  grid-gap: $grid-gutter;
+  grid-template-columns: repeat($grid-columns, 1fr);
+
+  br,
+  p:empty {
+    display: none;
+  }
+}
+
+[#{$grid-prefix}~="vertical-start"] {
+  align-items: flex-start;
+}
+
+[#{$grid-prefix}~="vertical-center"] {
+  align-items: center;
+}
+
+[#{$grid-prefix}~="vertical-end"] {
+  align-items: flex-end;
+}
+
+[#{$grid-prefix}~="between"] {
+  justify-content: space-between;
+}
+
+[#{$grid-prefix}~="gap-none"] {
+  grid-gap: 0;
+  margin-bottom: 0;
+}
+
+[#{$grid-prefix}~="gap-column-none"] {
+  grid-column-gap: 0;
+}
+
+[#{$grid-prefix}~="gap-row-none"] {
+  grid-row-gap: 0;
+  margin-bottom: 0;
+}
+
+// column modifiers
+[#{$grid-prefix}~="first"] {
+  order: -1;
+}
+
+[#{$grid-prefix}~="last"] {
+  order: $grid-columns;
+}
+
+[#{$grid-prefix}~="hide"] {
+  display: none !important;
+}
+
+[#{$grid-prefix}~="show"] {
+  display: initial !important;
+}
+
+// For any grid that declares breakpoint-based column classes (@...)
+// make it a single column by default.
+// 1fr is clearer than "12fr" for this.
+[#{$grid-prefix}~="grid"][#{$grid-prefix}*="\@"] {
+  grid-template-columns: 1fr;
+}
+
+// Explicit columns default:
+// if something has only e.g. 4@md, before md it should be full-width.
+[#{$grid-prefix}~="grid"][#{$grid-prefix}*="\@sm"],
+[#{$grid-prefix}~="grid"][#{$grid-prefix}*="\@md"],
+[#{$grid-prefix}~="grid"][#{$grid-prefix}*="\@lg"],
+[#{$grid-prefix}~="grid"][#{$grid-prefix}*="\@xl"] {
+  grid-template-columns: 1fr;
+}
+
+%full-width-columns-explicit {
+  grid-column: span $grid-columns / span $grid-columns;
+}
+
+@for $i from 1 through $grid-columns {
+  // explicit columns default to full-width until their breakpoint activates
+  [#{$grid-prefix}~="#{$i}\@sm"],
+  [#{$grid-prefix}~="#{$i}\@md"],
+  [#{$grid-prefix}~="#{$i}\@lg"],
+  [#{$grid-prefix}~="#{$i}\@xl"] {
+    @extend %full-width-columns-explicit;
+  }
+}
+
+// Base implicit / explicit columns (no breakpoint suffix)
+@for $i from 1 through $grid-columns {
+  // implicit columns, only when divisible
+  @if ($grid-columns % $i == 0) {
+    [#{$grid-prefix}~="grid"][#{$grid-prefix}~="#{$i}"] {
+      grid-template-columns: repeat(math.div($grid-columns, $i), 1fr);
+    }
+  }
+
+  // explicit columns
+  [#{$grid-prefix}~="#{$i}"] {
+    grid-column: span $i / span $i;
+  }
+}
+
+// Offsets (no breakpoint suffix)
+@for $i from 1 through $grid-columns {
+  [#{$grid-prefix}~="offset-#{$i}"] {
+    grid-column-start: $i + 1;
+  }
+}
+
+// Breakpoint variants
+@media (min-width: $sl-breakpoint-sm) {
+  @include column-generator("sm");
+}
+
+@media (min-width: $sl-breakpoint-md) {
+  @include column-generator("md");
+}
+
+@media (min-width: $sl-breakpoint-lg) {
+  @include column-generator("lg");
+}
+
+@media (min-width: $sl-breakpoint-xl) {
+  @include column-generator("xl");
+}

@@ -1,0 +1,35 @@
+{% set base_class = section_header.base_class|default('c-section-header') %}
+{% if section_header.heading %}
+  <div class="{{ bem(base_class, section_header.element, section_header.modifiers, section_header.extra) }}">
+    <div class="{{ bem(base_class, 'container') }} l-container--md u-spacing">
+      {% include "@kicker" with {
+        "kicker": {
+          "text": section_header.kicker,
+          "extra": bem(base_class, 'kicker')
+        }
+      } %}
+      {% include "@heading" with {
+        "heading": {
+          "level": "2",
+          "size": "xl",
+          "text": section_header.heading,
+          "extra": bem(base_class, 'heading')
+        }
+      } %}
+      {% include "@dek" with {
+        "dek": {
+          "text": section_header.dek,
+          "extra": bem(base_class, 'dek')
+        }
+      } %}
+      {% include "@button" with {
+        "button": {
+          "url": section_header.button.url,
+          "text": section_header.button.text,
+          "target": section_header.button.target,
+          "extra": bem(base_class, 'button')
+        }
+      } %}
+    </div>
+  </div>
+{% endif %}

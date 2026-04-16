@@ -1,0 +1,24 @@
+{
+  "status": "prototype",
+  "title": "Single",
+  "context": {
+    "page_header": {
+      "breadcrumbs": {
+        "items": [
+          {
+            "text": "Home",
+            "url": "/home.html"
+          },
+          {
+            "text": "Archive",
+            "url": "/"
+          }
+        ]
+      },
+      "heading": "Single Template"
+    },
+    "content": {
+      "text": "<p>Content goes here.</p>"
+    }
+  }
+}

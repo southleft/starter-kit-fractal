@@ -1,0 +1,56 @@
+{% set base_class = card.base_class|default('c-card') %}
+{% if card.link %}
+  <div class="{{ bem(base_class, card.element, card.modifiers, card.extra) }}" {{ attributes(card.attributes) }}>
+    {% include "@figure" with {
+      "figure": {
+        "link": {
+          "url": card.link.url,
+          "target": card.link.target
+        },
+        "image": {
+          "srcset": card.image.srcset,
+          "src": card.image.src,
+          "alt": card.image.alt,
+        },
+        "extra": bem(base_class, 'media')
+      }
+    } %}
+    <div class="{{ bem(base_class, 'content') }} u-spacing u-padding">
+      <div class="{{ bem(base_class, 'title') }} u-spacing--sm">
+        {% include "@kicker" with {
+          "kicker": {
+            "text": card.kicker,
+            "extra": bem(base_class, 'kicker')
+          }
+        } %}
+        {% include "@heading" with {
+          "heading": {
+            "level": "3",
+            "size": "sm",
+            "text": card.heading,
+            "link": {
+              "url": card.link.url,
+              "target": card.link.target
+            },
+            "extra": bem(base_class, 'heading')
+          }
+        } %}
+      </div>
+      {% include "@dek" with {
+        "dek": {
+          "text": card.dek,
+          "modifiers": "sm",
+          "extra": bem(base_class, 'dek')
+        }
+      } %}
+      <div class="{{ bem(base_class, 'footer') }}">
+        {% include "@meta" with {
+          "meta": {
+            "date": card.date,
+            "extra": bem(base_class, 'date')
+          }
+        } %}
+      </div>
+    </div>
+  </div>
+{% endif %}

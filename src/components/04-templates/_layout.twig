@@ -1,0 +1,15 @@
+{% set base_class = layout.base_class|default('l-main') %}
+{% block header %}
+  {% render "@header" with layout %}
+{% endblock %}
+{% block sections_before %}{% endblock %}
+{% if block('content') is not empty or block('sidebar') is not empty %}
+  <main role="document" class="{{ bem(base_class, layout.element, layout.modifiers, layout.extra) }} l-wrap">
+    {% block sidebar %}{% endblock %}
+    {% block content %}{% endblock %}
+  </main>
+{% endif %}
+{% block sections_after %}{% endblock %}
+{% block footer %}
+  {% render "@footer" with layout %}
+{% endblock %}
