@@ -7,7 +7,7 @@
     "@frctl/twig": "^1.2.13"
   },
   "devDependencies": {
-    "@babel/core": "^7.26.0",
+    "@babel/core": "^7.29.6",
     "@babel/preset-env": "^7.26.0",
     "browser-sync": "^3.0.3",
     "gulp": "^5.0.0",
